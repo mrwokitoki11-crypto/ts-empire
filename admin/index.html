@@ -16,31 +16,50 @@ h1,h2{font-family:Cinzel,serif;color:var(--gold);margin:0}
 header{position:sticky;top:0;z-index:5;background:#0a0908f2;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header img{width:40px;height:40px;border-radius:4px}header h1{font-size:20px;margin-right:auto}
-.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:#140f05;font:600 15px Jost,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:#140f05;font:600 15px Jost,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink)}.btn.red{border-color:var(--red);background:transparent;color:var(--red)}
+.btn.sm{min-height:36px;padding:0 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:wait}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
 .box h2{font-size:18px;margin-bottom:12px}
-label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+label.l{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 input,select{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:#0f0d0b;border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.status{font-size:14px;color:var(--mute);width:100%;min-height:1.4em}.status.ok{color:var(--green)}.status.err{color:var(--red)}
+.status{font-size:14px;color:var(--mute);width:100%;min-height:1.4em;margin:0}.status.ok{color:var(--green)}.status.err{color:var(--red)}
 .steps{color:var(--mute);font-size:14px;padding-left:20px}.steps b{color:var(--ink)}
-.p{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;display:grid;gap:12px}
 .p.dirty{border-color:var(--gold)}
-.pic{display:grid;gap:6px;align-content:start}
-.pic img{width:110px;height:110px;object-fit:cover;border-radius:6px;background:#0f0d0b}
-.pic label{margin:0;text-align:center;border:1px dashed var(--gold);color:var(--gold);border-radius:6px;padding:8px 4px;cursor:pointer;font-size:13px}
-.pic input{display:none}
+.sec{font-size:13px;color:var(--mute);margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pics{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.pic{position:relative;flex:none;width:92px}
+.pic img{width:92px;height:92px;object-fit:cover;border-radius:6px;background:#0f0d0b;display:block;border:1px solid var(--line)}
+.pic.main img{border:2px solid var(--gold)}
+.pic .tag{position:absolute;left:4px;top:4px;background:var(--gold);color:#140f05;font:600 10px Jost;padding:1px 5px;border-radius:3px}
+.pic .new{position:absolute;right:4px;bottom:28px;background:#46a758;color:#fff;font:600 10px Jost;padding:1px 5px;border-radius:3px}
+.pic .pa{display:flex;justify-content:space-between;margin-top:3px}
+.pic .pa button{width:28px;height:26px;border:1px solid var(--line);background:#0f0d0b;color:var(--ink);border-radius:4px;cursor:pointer;font-size:13px;padding:0}
+.pic .pa button.x{color:var(--red);border-color:#5a2426}
+.addpic{flex:none;width:92px;height:92px;border:1px dashed var(--gold);border-radius:6px;display:grid;place-items:center;text-align:center;color:var(--gold);font-size:13px;cursor:pointer;line-height:1.2}
+.addpic input{display:none}
 .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.f .full{grid-column:1/-1}
-.chk{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.chk label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:15px;margin:0;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--gold);border-radius:18px;padding:0 4px 0 12px;min-height:36px;font-size:14px;background:#2a2213;color:var(--ink)}
+.chip button{border:0;background:none;color:var(--mute);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+.chip button:hover{color:var(--red)}
+.chip.col{cursor:pointer;padding-left:6px}
+.chip.col .dot{width:18px;height:18px;border-radius:50%;border:1px solid #fff5}
+.chip.col .st{font-size:11px;font-weight:600;color:var(--green)}
+.chip.off{border-color:var(--line);background:transparent;color:var(--mute)}.chip.off .nm{text-decoration:line-through}.chip.off .st{color:var(--red)}
+.addrow{display:flex;gap:6px;margin-top:8px}.addrow input{min-height:38px;padding:6px 10px;font-size:15px}.addrow .btn{min-height:38px;flex:none}
+.empty-note{color:var(--mute);font-size:13px}
+.chk{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.chk label{display:flex;gap:6px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
 .chk input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
-.acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{min-height:40px;padding:0 12px;font-size:14px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
 .bar{position:sticky;bottom:0;background:#0a0908f2;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .hide{display:none!important}
 .empty{color:var(--mute);text-align:center;padding:30px}
-@media(max-width:560px){.p{grid-template-columns:1fr}.pic{grid-template-columns:110px 1fr;align-items:center}.g3{grid-template-columns:1fr}}
+@media(max-width:560px){.g3{grid-template-columns:1fr}.f{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -51,14 +70,13 @@ input,select{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:#0
 </div></header>
 
 <main class="wrap">
-  <!-- Login -->
   <section class="box" id="login">
     <h2>Connect GitHub</h2>
     <p style="color:var(--mute);margin-top:0">One-time setup. Your token stays only in this phone's browser.</p>
-    <label for="tok">GitHub token</label>
+    <label class="l" for="tok">GitHub token</label>
     <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
     <p class="status" id="lStatus"></p>
-    <button class="btn" id="connect" style="width:100%">Connect</button>
+    <button class="btn" id="connect" style="width:100%;margin-top:8px">Connect</button>
     <ol class="steps">
       <li>Open <b>github.com/settings/personal-access-tokens/new</b></li>
       <li>Token name: <b>ts-empire-admin</b>, Expiration: <b>No expiration</b> (or 1 year)</li>
@@ -68,14 +86,13 @@ input,select{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:#0
     </ol>
   </section>
 
-  <!-- Panel -->
   <div id="panel" class="hide">
     <section class="box">
       <h2>Shop settings</h2>
       <div class="g3">
-        <div><label for="sWa">WhatsApp (with 880)</label><input id="sWa" inputmode="numeric"></div>
-        <div><label for="sIn">Inside Dhaka charge (৳)</label><input id="sIn" type="number" min="0" inputmode="numeric"></div>
-        <div><label for="sOut">Outside Dhaka charge (৳)</label><input id="sOut" type="number" min="0" inputmode="numeric"></div>
+        <div><label class="l" for="sWa">WhatsApp (with 880)</label><input id="sWa" inputmode="numeric"></div>
+        <div><label class="l" for="sIn">Inside Dhaka charge (৳)</label><input id="sIn" type="number" min="0" inputmode="numeric"></div>
+        <div><label class="l" for="sOut">Outside Dhaka charge (৳)</label><input id="sOut" type="number" min="0" inputmode="numeric"></div>
       </div>
     </section>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -96,6 +113,8 @@ input,select{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:#0
 {
 const OWNER="mrwokitoki11-crypto",REPO="ts-empire",BRANCHES=["main","gh-pages"],FILE="shop.json";
 const CATS=[["men","Men"],["women","Women"],["street","Streetwear"],["acc","Accessories"]];
+const SIZE_PRESET=["S","M","L","XL","XXL"];
+const COLOR_HEX={black:"#111",white:"#f5f5f5",navy:"#1f2a4d",grey:"#808080",gray:"#808080",beige:"#d8c3a0",gold:"#d4af37",red:"#c62828",blue:"#1e5bd8",green:"#2e7d32",brown:"#6d4c41",maroon:"#6a1b2a",pink:"#e91e63",cream:"#f3e5c0",olive:"#6b6b2a",silver:"#c0c0c0",purple:"#6a1b9a",yellow:"#f2c200",orange:"#ef6c00",sky:"#87ceeb"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
@@ -108,59 +127,116 @@ async function gh(method,path,body){
     body:body?JSON.stringify(body):undefined});
   if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}
     if(r.status===401)throw new Error("Token wrong or expired.");
-    if(r.status===403||r.status===404&&method!=="GET")throw new Error("Token has no write access to ts-empire. Check Contents: Read and write.");
+    if(r.status===403||(r.status===404&&method!=="GET"))throw new Error("Token has no write access to ts-empire. Check Contents: Read and write.");
     const e=new Error(m||("GitHub error "+r.status));e.status=r.status;throw e}
   return r.json();
 }
 const toB64=str=>{const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 const fromB64=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,"")),c=>c.charCodeAt(0)));
 
+function norm(p){
+  if(!Array.isArray(p.imgs)||!p.imgs.length)p.imgs=p.img?[p.img]:[];
+  if(!Array.isArray(p.sizes))p.sizes=p.c==="acc"?[]:SIZE_PRESET.slice();
+  if(!Array.isArray(p.colors))p.colors=[];
+  p.colors=p.colors.map(c=>typeof c==="string"?{n:c,on:true}:{n:String(c.n||""),on:c.on!==false}).filter(c=>c.n);
+  return p;
+}
 async function load(){
   setStatus($("#status"),"Loading…");
   const f=await gh("GET",`contents/${FILE}?ref=main&t=${Date.now()}`);
-  data=JSON.parse(fromB64(f.content));data.settings=data.settings||{};data.products=data.products||[];
+  data=JSON.parse(fromB64(f.content));data.settings=data.settings||{};data.products=(data.products||[]).map(norm);
   dirty=false;render();setStatus($("#status"),"Loaded. Edit and tap Save & publish.");
+}
+const src=s=>s.startsWith("data:")?s:"../"+s;
+const hex=n=>COLOR_HEX[String(n).toLowerCase().trim()]||"#555";
+
+function card(p,i){
+  const pics=p.imgs.map((s,k)=>`<div class="pic${k===0?" main":""}"><img src="${esc(src(s))}" alt="">${k===0?'<span class="tag">Main</span>':""}${s.startsWith("data:")?'<span class="new">New</span>':""}
+    <div class="pa"><button data-pl="${i}" data-k="${k}" aria-label="Move left"${k===0?" disabled":""}>‹</button><button class="x" data-px="${i}" data-k="${k}" aria-label="Remove photo">✕</button><button data-pr="${i}" data-k="${k}" aria-label="Move right"${k===p.imgs.length-1?" disabled":""}>›</button></div></div>`).join("");
+  const sizes=p.sizes.length?p.sizes.map((s,k)=>`<span class="chip"><span>${esc(s)}</span><button data-sx="${i}" data-k="${k}" aria-label="Delete size ${esc(s)}">✕</button></span>`).join(""):'<span class="empty-note">No sizes: shown as "Free size"</span>';
+  const colors=p.colors.length?p.colors.map((c,k)=>`<span class="chip col${c.on?"":" off"}" data-ct="${i}" data-k="${k}" role="button" tabindex="0" aria-pressed="${c.on}"><span class="dot" style="background:${hex(c.n)}"></span><span class="nm">${esc(c.n)}</span><span class="st">${c.on?"ON":"OFF"}</span><button data-cx="${i}" data-k="${k}" aria-label="Delete color ${esc(c.n)}">✕</button></span>`).join(""):'<span class="empty-note">No colors: customer will not be asked</span>';
+  return `<article class="p${p._dirty?" dirty":""}">
+    <div>
+      <p class="sec"><span>Photos (${p.imgs.length}) • first one is the main photo</span></p>
+      <div class="pics">${pics}<label class="addpic">+ Add<br>photos<input type="file" accept="image/*" multiple data-pic="${i}"></label></div>
+    </div>
+    <div class="f">
+      <div class="full"><label class="l">Product name</label><input data-k="n" data-i="${i}" value="${esc(p.n)}"></div>
+      <div><label class="l">Price (৳)</label><input type="number" min="0" inputmode="numeric" data-k="p" data-i="${i}" value="${esc(p.p)}"></div>
+      <div><label class="l">Old price (৳, 0 = none)</label><input type="number" min="0" inputmode="numeric" data-k="o" data-i="${i}" value="${esc(p.o||0)}"></div>
+      <div class="full"><label class="l">Category</label><select data-k="c" data-i="${i}">${CATS.map(([k,l])=>`<option value="${k}"${p.c===k?" selected":""}>${l}</option>`).join("")}</select></div>
+    </div>
+    <div>
+      <p class="sec"><span>Sizes in stock (tap ✕ when a size is stock out)</span><button class="btn ghost sm" data-preset="${i}">+ S to XXL</button></p>
+      <div class="chips">${sizes}</div>
+      <div class="addrow"><input data-sin="${i}" placeholder="New size, e.g. 3XL, 40, 42" aria-label="New size"><button class="btn sm" data-sadd="${i}">Add</button></div>
+    </div>
+    <div>
+      <p class="sec"><span>Colors (tap a color to turn ON / OFF)</span></p>
+      <div class="chips">${colors}</div>
+      <div class="addrow"><input data-cin="${i}" placeholder="New color, e.g. Black, Navy, Red" aria-label="New color"><button class="btn sm" data-cadd="${i}">Add</button></div>
+    </div>
+    <div class="chk">
+      <label><input type="checkbox" data-k="nw" data-i="${i}"${p.nw?" checked":""}>New badge</label>
+      <label><input type="checkbox" data-k="stock" data-i="${i}"${p.stock!==false?" checked":""}>In stock</label>
+    </div>
+    <div class="acts">
+      <button class="btn ghost sm" data-mv="${i}" data-d="-1"${i===0?" disabled":""}>↑ Up</button>
+      <button class="btn ghost sm" data-mv="${i}" data-d="1"${i===data.products.length-1?" disabled":""}>↓ Down</button>
+      <button class="btn red sm" data-del="${i}">Delete product</button>
+    </div>
+  </article>`;
 }
 function render(){
   const s=data.settings;$("#sWa").value=s.whatsapp||"";$("#sIn").value=s.ship_in??70;$("#sOut").value=s.ship_out??130;
   $("#pc").textContent=`(${data.products.length})`;
-  $("#list").innerHTML=data.products.length?data.products.map((p,i)=>`
-  <article class="p${p._pic?" dirty":""}" data-i="${i}">
-    <div class="pic"><img src="${esc(p._pic||("../"+p.img))}" alt="">
-      <label>Change photo<input type="file" accept="image/*" data-pic="${i}"></label></div>
-    <div class="f">
-      <div class="full"><label>Product name</label><input data-k="n" data-i="${i}" value="${esc(p.n)}"></div>
-      <div><label>Price (৳)</label><input type="number" min="0" inputmode="numeric" data-k="p" data-i="${i}" value="${esc(p.p)}"></div>
-      <div><label>Old price (৳, 0 = no discount)</label><input type="number" min="0" inputmode="numeric" data-k="o" data-i="${i}" value="${esc(p.o||0)}"></div>
-      <div class="full"><label>Category</label><select data-k="c" data-i="${i}">${CATS.map(([k,l])=>`<option value="${k}"${p.c===k?" selected":""}>${l}</option>`).join("")}</select></div>
-      <div class="full chk">
-        <label><input type="checkbox" data-k="nw" data-i="${i}"${p.nw?" checked":""}>New badge</label>
-        <label><input type="checkbox" data-k="stock" data-i="${i}"${p.stock!==false?" checked":""}>In stock</label>
-      </div>
-      <div class="full acts">
-        <button class="btn ghost" data-mv="${i}" data-d="-1" aria-label="Move up"${i===0?" disabled":""}>↑ Up</button>
-        <button class="btn ghost" data-mv="${i}" data-d="1" aria-label="Move down"${i===data.products.length-1?" disabled":""}>↓ Down</button>
-        <button class="btn red" data-del="${i}">Delete</button>
-      </div>
-    </div>
-  </article>`).join(""):'<p class="empty">No products. Tap + Add product.</p>';
+  $("#list").innerHTML=data.products.length?data.products.map(card).join(""):'<p class="empty">No products. Tap + Add product.</p>';
 }
-function markDirty(){dirty=true;setStatus($("#status"),"Unsaved changes");}
+function touch(i){dirty=true;if(i!=null&&data.products[i])data.products[i]._dirty=true;setStatus($("#status"),"Unsaved changes")}
+function rerender(){const y=window.scrollY;render();window.scrollTo(0,y)}
 
-$("#list").addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;const p=data.products[+t.dataset.i];
-  if(t.type==="checkbox")p[k]=t.checked;else if(k==="p"||k==="o")p[k]=Math.max(0,Math.round(+t.value||0));else p[k]=t.value;markDirty()});
-$("#list").addEventListener("change",async e=>{const t=e.target;if(t.dataset.k==="c"){data.products[+t.dataset.i].c=t.value;markDirty()}
-  if(t.dataset.pic===undefined||!t.files[0])return;const i=+t.dataset.pic;
-  try{data.products[i]._pic=await resize(t.files[0]);data.products[i].fit=false;markDirty();render()}catch(err){setStatus($("#status"),"Could not read that photo.","err")}});
-$("#list").addEventListener("click",e=>{const t=e.target.closest("[data-mv],[data-del]");if(!t)return;
-  if(t.dataset.mv){const i=+t.dataset.mv,j=i+ +t.dataset.d;const a=data.products;[a[i],a[j]]=[a[j],a[i]];markDirty();render()}
-  else{const i=+t.dataset.del;const ok=t.dataset.sure;if(!ok){t.dataset.sure=1;t.textContent="Tap again to delete";setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent="Delete"}},3000);return}
-    data.products.splice(i,1);markDirty();render()}});
-["sWa","sIn","sOut"].forEach(id=>$("#"+id).addEventListener("input",markDirty));
-$("#addTop").onclick=()=>{data.products.unshift({id:"p"+Date.now(),n:"New product",c:"men",img:"images/logo.jpg",fit:true,p:0,o:0,nw:true,stock:true});markDirty();render();window.scrollTo({top:$("#list").offsetTop-80,behavior:"smooth"})};
+$("#list").addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;const i=+t.dataset.i,p=data.products[i];
+  if(t.type==="checkbox")p[k]=t.checked;else if(k==="p"||k==="o")p[k]=Math.max(0,Math.round(+t.value||0));else p[k]=t.value;touch(i)});
+$("#list").addEventListener("change",async e=>{const t=e.target;
+  if(t.dataset.k==="c"){data.products[+t.dataset.i].c=t.value;touch(+t.dataset.i);return}
+  if(t.dataset.pic===undefined||!t.files.length)return;const i=+t.dataset.pic,files=[...t.files];
+  setStatus($("#status"),`Reading ${files.length} photo(s)…`);
+  let bad=0;for(const f of files){try{data.products[i].imgs.push(await resize(f))}catch(err){bad++}}
+  data.products[i].fit=false;touch(i);rerender();setStatus($("#status"),bad?`${bad} photo(s) could not be read. Unsaved changes.`:"Photos added. Tap Save & publish.",bad?"err":"")});
+function addSize(i){const inp=document.querySelector(`[data-sin="${i}"]`),p=data.products[i];
+  const vals=inp.value.split(",").map(v=>v.trim()).filter(Boolean);let added=0;
+  for(const v of vals){if(!p.sizes.some(s=>s.toLowerCase()===v.toLowerCase())){p.sizes.push(v);added++}}
+  if(added){touch(i);rerender()}else inp.focus()}
+function addColor(i){const inp=document.querySelector(`[data-cin="${i}"]`),p=data.products[i];
+  const vals=inp.value.split(",").map(v=>v.trim()).filter(Boolean);let added=0;
+  for(const v of vals){const n=v.charAt(0).toUpperCase()+v.slice(1);if(!p.colors.some(c=>c.n.toLowerCase()===n.toLowerCase())){p.colors.push({n,on:true});added++}}
+  if(added){touch(i);rerender()}else inp.focus()}
+$("#list").addEventListener("keydown",e=>{const t=e.target;
+  if(e.key==="Enter"&&t.dataset.sin!==undefined){e.preventDefault();addSize(+t.dataset.sin)}
+  if(e.key==="Enter"&&t.dataset.cin!==undefined){e.preventDefault();addColor(+t.dataset.cin)}
+  if((e.key==="Enter"||e.key===" ")&&t.dataset.ct!==undefined){e.preventDefault();t.click()}});
+$("#list").addEventListener("click",e=>{
+  const t=e.target.closest("[data-pl],[data-pr],[data-px],[data-sx],[data-sadd],[data-preset],[data-cx],[data-cadd],[data-ct],[data-mv],[data-del]");if(!t)return;
+  const d=t.dataset,k=+d.k;
+  if(d.pl!==undefined){const a=data.products[+d.pl].imgs;[a[k-1],a[k]]=[a[k],a[k-1]];touch(+d.pl);rerender()}
+  else if(d.pr!==undefined){const a=data.products[+d.pr].imgs;[a[k+1],a[k]]=[a[k],a[k+1]];touch(+d.pr);rerender()}
+  else if(d.px!==undefined){const a=data.products[+d.px].imgs;if(a.length===1&&!d.sure){t.dataset.sure=1;setStatus($("#status"),"This is the last photo. Tap ✕ again to remove it.","err");return}a.splice(k,1);touch(+d.px);rerender()}
+  else if(d.sx!==undefined){data.products[+d.sx].sizes.splice(k,1);touch(+d.sx);rerender()}
+  else if(d.sadd!==undefined){addSize(+d.sadd)}
+  else if(d.preset!==undefined){const p=data.products[+d.preset];SIZE_PRESET.forEach(s=>{if(!p.sizes.includes(s))p.sizes.push(s)});touch(+d.preset);rerender()}
+  else if(d.cx!==undefined){e.stopPropagation();data.products[+d.cx].colors.splice(k,1);touch(+d.cx);rerender()}
+  else if(d.cadd!==undefined){addColor(+d.cadd)}
+  else if(d.ct!==undefined){const c=data.products[+d.ct].colors[k];c.on=!c.on;touch(+d.ct);rerender()}
+  else if(d.mv!==undefined){const i=+d.mv,j=i+ +d.d,a=data.products;[a[i],a[j]]=[a[j],a[i]];touch();rerender()}
+  else if(d.del!==undefined){const i=+d.del;if(!d.sure){t.dataset.sure=1;t.textContent="Tap again to delete";setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent="Delete product"}},3000);return}
+    data.products.splice(i,1);touch();rerender()}
+});
+["sWa","sIn","sOut"].forEach(id=>$("#"+id).addEventListener("input",()=>touch()));
+$("#addTop").onclick=()=>{data.products.unshift(norm({id:"p"+Date.now(),n:"New product",c:"men",imgs:[],fit:false,p:0,o:0,nw:true,stock:true,sizes:SIZE_PRESET.slice(),colors:[{n:"Black",on:true}]}));
+  touch(0);render();window.scrollTo({top:$("#list").offsetTop-80,behavior:"smooth"})};
 
 function resize(file){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{const M=900,s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  img.onload=()=>{const M=1000,s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");
     c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.85))};
   img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
 
@@ -169,19 +245,19 @@ async function putFile(path,b64,msg){for(const br of BRANCHES){let sha;
   await gh("PUT",`contents/${path}`,{message:msg,content:b64,branch:br,...(sha?{sha}:{})})}}
 
 $("#save").onclick=async()=>{
-  const bad=data.products.find(p=>!p.n.trim()||!(p.p>0));
-  if(bad){setStatus($("#status"),`"${bad.n||"A product"}" needs a name and a price above 0.`,"err");return}
+  const bad=data.products.find(p=>!p.n.trim()||!(p.p>0)||!p.imgs.length);
+  if(bad){setStatus($("#status"),`"${bad.n||"A product"}" needs a name, a price above 0 and at least 1 photo.`,"err");return}
   $("#save").disabled=true;
   try{
-    const pics=data.products.filter(p=>p._pic);let n=0;
-    for(const p of pics){n++;setStatus($("#status"),`Uploading photo ${n}/${pics.length}…`);
-      const path=`images/${p.id}-${Date.now()}.jpg`;await putFile(path,p._pic.split(",")[1],"Admin: upload photo");p.img=path;delete p._pic}
+    const todo=[];data.products.forEach(p=>p.imgs.forEach((s,k)=>{if(s.startsWith("data:"))todo.push([p,k])}));
+    let n=0;for(const [p,k] of todo){n++;setStatus($("#status"),`Uploading photo ${n}/${todo.length}…`);
+      const path=`images/${p.id}-${Date.now()}-${k}.jpg`;await putFile(path,p.imgs[k].split(",")[1],"Admin: upload photo");p.imgs[k]=path}
     data.settings={whatsapp:$("#sWa").value.replace(/\D/g,""),ship_in:Math.max(0,+$("#sIn").value||0),ship_out:Math.max(0,+$("#sOut").value||0)};
     setStatus($("#status"),"Saving products…");
-    const clean={settings:data.settings,products:data.products.map(({_pic,...p})=>({...p,n:p.n.trim()}))};
+    const clean={settings:data.settings,products:data.products.map(({_dirty,...p})=>({...p,n:p.n.trim(),img:p.imgs[0]}))};
     await putFile(FILE,toB64(JSON.stringify(clean,null,1)),"Admin: update products");
-    dirty=false;render();setStatus($("#status"),"Saved! Live site updates in about 1 minute.","ok");
-  }catch(e){setStatus($("#status"),"Save failed: "+e.message,"err")}
+    data.products.forEach(p=>delete p._dirty);dirty=false;rerender();setStatus($("#status"),"Saved! Live site updates in about 1 minute.","ok");
+  }catch(e){setStatus($("#status"),"Save failed: "+e.message+" (photos already uploaded are kept, tap Save again)","err")}
   $("#save").disabled=false;
 };
 $("#reload").onclick=()=>{if(dirty&&$("#reload").dataset.sure!=="1"){$("#reload").dataset.sure="1";setStatus($("#status"),"Unsaved changes will be lost. Tap Reload again.","err");return}
