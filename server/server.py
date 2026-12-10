@@ -11,7 +11,7 @@ Only the Python standard library is used. Settings come from server/.env:
   ADMIN_ID=6931386172
   PORT=8080            (optional)
 """
-import json, os, re, sqlite3, threading, time, urllib.request, urllib.parse, random, string, html
+import json, os, re, sqlite3, threading, time, urllib.request, urllib.parse, urllib.error, random, string, html, hashlib, hmac, secrets, base64, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from datetime import datetime, timezone, timedelta
 
@@ -29,6 +29,33 @@ def load_env():
 
 
 load_env()
+
+
+def set_env(key, value):
+    path = os.path.join(HERE, ".env")
+    lines = open(path, encoding="utf-8").read().splitlines() if os.path.exists(path) else []
+    lines = [l for l in lines if not l.startswith(key + "=")] + [f"{key}={value}"]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    os.chmod(path, 0o600)
+
+
+def hash_pw(pw, salt=None):
+    salt = salt or secrets.token_hex(16)
+    return f"pbkdf2${salt}$" + hashlib.pbkdf2_hmac("sha256", pw.encode(), bytes.fromhex(salt), 200000).hex()
+
+
+if len(sys.argv) >= 2 and sys.argv[1] == "--set-admin":
+    if len(sys.argv) != 4:
+        raise SystemExit("Usage: python3 server.py --set-admin USERNAME 'PASSWORD'")
+    set_env("ADMIN_USER", sys.argv[2]); set_env("ADMIN_PASS_HASH", hash_pw(sys.argv[3]))
+    print("✔ Admin username and password saved. Now run: pm2 restart ts-orders"); sys.exit(0)
+if len(sys.argv) >= 2 and sys.argv[1] == "--set-github":
+    if len(sys.argv) != 3:
+        raise SystemExit("Usage: python3 server.py --set-github 'github_pat_...'")
+    set_env("GH_TOKEN", sys.argv[2])
+    print("✔ GitHub token saved. Now run: pm2 restart ts-orders"); sys.exit(0)
+
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 ADMIN_IDS = {int(x) for x in re.split(r"[,\s]+", os.environ.get("ADMIN_ID", "")) if x.strip().lstrip("-").isdigit()}
 PORT = int(os.environ.get("PORT", "8080"))
@@ -43,6 +70,12 @@ STATUSES = {
     "delivered": "📦 Delivered",
     "cancelled": "❌ Cancelled",
 }
+
+ADMIN_USER = os.environ.get("ADMIN_USER", "")
+ADMIN_PASS_HASH = os.environ.get("ADMIN_PASS_HASH", "")
+GH_TOKEN = os.environ.get("GH_TOKEN", "")
+GH_REPO = os.environ.get("GH_REPO", "mrwokitoki11-crypto/ts-empire")
+GH_BRANCHES = ["main", "gh-pages"]
 
 if not BOT_TOKEN or not ADMIN_IDS:
     raise SystemExit("BOT_TOKEN and ADMIN_ID must be set in server/.env")
@@ -63,6 +96,7 @@ with db() as con:
         name TEXT, phone TEXT, email TEXT, address TEXT, city TEXT, zip TEXT,
         zone TEXT, payment TEXT, items TEXT, subtotal INTEGER, ship INTEGER, total INTEGER,
         tg_msg INTEGER, ip TEXT)""")
+    con.execute("CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, expires REAL)")
 
 # ---------------------------------------------------------------- shop data (real prices)
 _shop = {"t": 0, "data": None}
@@ -343,13 +377,98 @@ def create_order(body, ip):
     return 200, {"ok": True, "id": o["id"], "subtotal": subtotal, "ship": ship, "total": o["total"], "items": items}
 
 
+# ---------------------------------------------------------------- admin (website admin panel)
+def check_login(user, pw):
+    if not ADMIN_USER or not ADMIN_PASS_HASH:
+        return False
+    try:
+        _, salt, _h = ADMIN_PASS_HASH.split("$")
+    except ValueError:
+        return False
+    return hmac.compare_digest(user.strip().lower(), ADMIN_USER.lower()) & hmac.compare_digest(hash_pw(pw, salt), ADMIN_PASS_HASH)
+
+
+def new_session():
+    tok = secrets.token_urlsafe(32)
+    with _db_lock, db() as con:
+        con.execute("DELETE FROM sessions WHERE expires<?", (time.time(),))
+        con.execute("INSERT INTO sessions VALUES(?,?)", (tok, time.time() + 30 * 86400))
+    return tok
+
+
+def session_ok(tok):
+    if not tok:
+        return False
+    with db() as con:
+        r = con.execute("SELECT expires FROM sessions WHERE token=?", (tok,)).fetchone()
+    return bool(r and r[0] > time.time())
+
+
+def gh(method, path, body=None):
+    req = urllib.request.Request(f"https://api.github.com/repos/{GH_REPO}/{path}", method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"Authorization": "Bearer " + GH_TOKEN, "Accept": "application/vnd.github+json",
+                                          "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "ts-empire-server",
+                                          "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, json.loads(r.read().decode() or "{}")
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read().decode() or "{}")
+        except Exception:
+            return e.code, {}
+
+
+_gh_lock = threading.Lock()
+
+
+def gh_put(path, b64, msg):
+    with _gh_lock:
+        for br in GH_BRANCHES:
+            for attempt in range(3):
+                code, cur = gh("GET", f"contents/{path}?ref={br}")
+                sha = cur.get("sha") if code == 200 else None
+                body = {"message": msg, "content": b64, "branch": br}
+                if sha:
+                    body["sha"] = sha
+                code, res = gh("PUT", f"contents/{path}", body)
+                if code in (200, 201):
+                    break
+                if code not in (409, 422) or attempt == 2:
+                    raise RuntimeError(f"GitHub {code}: {res.get('message', '')}")
+                time.sleep(1)
+
+
+def admin_action(path, body):
+    if path == "/admin/shop":
+        code, f = gh("GET", f"contents/shop.json?ref=main")
+        if code != 200:
+            return 502, {"error": f"GitHub {code}: {f.get('message', '')}"}
+        return 200, {"shop": json.loads(base64.b64decode(f["content"]).decode("utf-8"))}
+    if path == "/admin/upload":
+        p, b64 = str(body.get("path", "")), str(body.get("b64", ""))
+        if not re.fullmatch(r"images/[A-Za-z0-9_-]{1,80}\.jpg", p) or not b64:
+            return 400, {"error": "Bad photo"}
+        gh_put(p, b64, "Admin: upload photo")
+        return 200, {"ok": True, "path": p}
+    if path == "/admin/save":
+        shop_data = body.get("shop")
+        if not isinstance(shop_data, dict) or not isinstance(shop_data.get("products"), list):
+            return 400, {"error": "Bad data"}
+        gh_put("shop.json", base64.b64encode(json.dumps(shop_data, ensure_ascii=False, indent=1).encode("utf-8")).decode(), "Admin: update products")
+        _shop["data"], _shop["t"] = shop_data, time.time()
+        return 200, {"ok": True}
+    return 404, {"error": "Not found"}
+
+
 class H(BaseHTTPRequestHandler):
     server_version = "TSEmpire/1.0"
 
     def cors(self):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
 
     def send_json(self, code, obj):
         b = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -383,10 +502,56 @@ class H(BaseHTTPRequestHandler):
                 return self.send_json(404, {"error": "Order not found. Check the order ID and phone number."})
             return self.send_json(200, {"id": o["id"], "status": o["status"], "label": STATUSES.get(o["status"], o["status"]),
                                         "created": o["created"], "total": o["total"]})
+        if u.path == "/admin/shop":
+            return self.admin(u.path, {})
         self.send_json(404, {"error": "Not found"})
 
+    def body(self, limit):
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > limit:
+            raise ValueError("too large")
+        return json.loads(self.rfile.read(n).decode("utf-8") or "{}")
+
+    def admin(self, path, body):
+        tok = (self.headers.get("Authorization") or "").replace("Bearer ", "").strip()
+        if not session_ok(tok):
+            return self.send_json(401, {"error": "Please log in again."})
+        if not GH_TOKEN:
+            return self.send_json(500, {"error": "GitHub token is not set on the server (run --set-github)."})
+        try:
+            code, res = admin_action(path, body)
+        except Exception as e:
+            print("admin error:", e)
+            code, res = 502, {"error": str(e)[:200]}
+        self.send_json(code, res)
+
     def do_POST(self):
-        if urllib.parse.urlparse(self.path).path != "/api/order":
+        path = urllib.parse.urlparse(self.path).path
+        if path == "/admin/login":
+            if limited("l" + self.ip(), 8, 900):
+                return self.send_json(429, {"error": "Too many tries. Wait 15 minutes."})
+            try:
+                b = self.body(2000)
+            except Exception:
+                return self.send_json(400, {"error": "Bad request"})
+            if not ADMIN_PASS_HASH:
+                return self.send_json(500, {"error": "Admin login is not set on the server (run --set-admin)."})
+            if not check_login(str(b.get("user", "")), str(b.get("pass", ""))):
+                time.sleep(1)
+                return self.send_json(401, {"error": "Wrong username or password."})
+            return self.send_json(200, {"token": new_session()})
+        if path == "/admin/logout":
+            tok = (self.headers.get("Authorization") or "").replace("Bearer ", "").strip()
+            with _db_lock, db() as con:
+                con.execute("DELETE FROM sessions WHERE token=?", (tok,))
+            return self.send_json(200, {"ok": True})
+        if path in ("/admin/upload", "/admin/save"):
+            try:
+                b = self.body(15_000_000)
+            except Exception:
+                return self.send_json(413, {"error": "Photo too large"})
+            return self.admin(path, b)
+        if path != "/api/order":
             return self.send_json(404, {"error": "Not found"})
         if limited(self.ip()):
             return self.send_json(429, {"error": "Too many orders from this device. Please try again later or contact us on WhatsApp."})
