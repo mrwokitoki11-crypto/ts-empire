@@ -2,6 +2,7 @@
 # TS Empire order bot setup for Ubuntu VPS.
 # Usage:  bash setup.sh 'BOT_TOKEN'
 set -e
+export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a NEEDRESTART_SUSPEND=1
 DIR="$(cd "$(dirname "$0")" && pwd)"
 DOMAIN="api.tsempirebd.com"
 PORT=8091
