@@ -50,33 +50,46 @@ section{padding:clamp(40px,6vw,72px) 0}
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </defs></svg>
 
 <style>
-header{position:sticky;top:0;z-index:40;background:#0a0908ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:20px;height:68px}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:46px;height:46px;border-radius:4px}
-.brand b{font:700 20px Cinzel,serif;color:var(--gold);letter-spacing:.04em;display:block;line-height:1}.brand small{font-size:9.5px;letter-spacing:.3em;color:var(--mute)}
-.links{display:flex;gap:26px;margin:0 auto}.links a{font-size:15px;padding:6px 0;border-bottom:1px solid transparent}.links a:hover{color:var(--gold);border-color:var(--gold)}
-.tools{display:flex;gap:4px}.tools button{position:relative;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:50%}.tools button:hover{color:var(--gold)}
+.ann{background:linear-gradient(90deg,#1d160a,#2b2010,#1d160a);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;height:36px;display:flex;align-items:center}
+.ann-track,.ann-g,.ann-g span{flex:none}.ann-track{display:inline-flex;animation:ann 30s linear infinite;font-size:13px;letter-spacing:.22em;color:var(--gold2)}.ann-g{display:inline-flex;gap:56px;padding-right:56px}
+.ann-track span::before{content:"♛";margin-right:14px;color:var(--gold)}
+.ann:hover .ann-track{animation-play-state:paused}
+@keyframes ann{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:40;background:#0a0908f0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px}
+.nl,.nr{display:flex;align-items:center;gap:2px}.nr{justify-content:flex-end}
+.brand{display:flex;align-items:center;gap:10px;justify-self:center}.brand img{width:48px;height:48px;border-radius:4px;animation:crown 4s ease-in-out infinite}
+.brand b{display:block;font:700 26px/1 Cinzel,serif;letter-spacing:.08em;background:linear-gradient(100deg,#9c7a2e 0%,#d9b45a 30%,#fff3c4 45%,#d9b45a 60%,#9c7a2e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
+.brand small{display:block;font-size:9.5px;letter-spacing:.38em;color:var(--mute);margin-top:4px}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes crown{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.ib{position:relative;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:50%;display:grid;place-items:center}.ib:hover{color:var(--gold)}
 .count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#140f05;font:600 11px/18px Jost;text-align:center;padding:0 4px}
+.links{display:flex;justify-content:center;gap:28px;border-top:1px solid var(--line);padding:10px max(4vw,16px)}.links a{font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent}.links a:hover{color:var(--gold);border-color:var(--gold)}
 #menuBtn{display:none}
-@media(max-width:860px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px)}.links.open{display:flex}.links a{padding:12px 0}#menuBtn{display:block}.tools{margin-left:auto}}
-@media(max-width:420px){.brand small{display:none}.tools button{width:40px}}
+@media(max-width:860px){.nav{height:68px}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{padding:12px 0}#menuBtn{display:grid}.hide-m{display:none!important}.brand img{width:38px;height:38px}.brand b{font-size:21px}}
+@media(max-width:380px){.brand small{display:none}.brand img{display:none}}
 </style>
-<header><div class="wrap nav">
-  <a class="brand" href="#home"><img src="images/logo.jpg" alt="TS Empire logo"><span><b>TS EMPIRE</b><small>LUXURY FASHION HOUSE</small></span></a>
-  <nav class="links" id="links">
-    <a href="#home">Home</a><a href="#shop" data-f="all">Shop</a><a href="#shop" data-f="men">Men</a><a href="#shop" data-f="women">Women</a><a href="#shop" data-f="acc">Accessories</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#" data-track>Track order</a>
-  </nav>
-  <div class="tools">
-    <button id="searchBtn" aria-label="Search"><svg class="ico"><use href="#i-search"/></svg></button>
-    <button id="wishBtn" aria-label="Wishlist"><svg class="ico"><use href="#i-heart"/></svg><span class="count" id="wishCount">0</span></button>
-    <button id="cartBtn" aria-label="Cart"><svg class="ico"><use href="#i-cart"/></svg><span class="count" id="cartCount">0</span></button>
-    <button id="menuBtn" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+<div class="ann" aria-label="Announcements"><div class="ann-track" id="annTrack"><div class="ann-g"><span>Step into the festive season with TS Empire</span><span>Cash on delivery all over Bangladesh</span><span>Order on WhatsApp: +880 1909 418 827</span></div><div class="ann-g" aria-hidden="true"><span>Step into the festive season with TS Empire</span><span>Cash on delivery all over Bangladesh</span><span>Order on WhatsApp: +880 1909 418 827</span></div></div></div>
+<header>
+  <div class="wrap nav">
+    <div class="nl"><button class="ib" id="menuBtn" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button></div>
+    <a class="brand" href="#home"><img src="images/logo.jpg" alt="TS Empire logo"><span><b>TS EMPIRE</b><small>LUXURY FASHION HOUSE</small></span></a>
+    <div class="nr">
+      <button class="ib" id="searchBtn" aria-label="Search"><svg class="ico"><use href="#i-search"/></svg></button>
+      <button class="ib hide-m" id="wishBtn" aria-label="Wishlist"><svg class="ico"><use href="#i-heart"/></svg><span class="count" data-wc>0</span></button>
+      <button class="ib hide-m" id="cartBtn" aria-label="Cart"><svg class="ico"><use href="#i-cart"/></svg><span class="count" data-cc>0</span></button>
+    </div>
   </div>
-</div></header>
+  <nav class="links" id="links">
+    <a href="#home">Home</a><a href="#shop" data-f="men">Men</a><a href="#shop" data-f="women">Women</a><a href="#shop" data-f="kid">Kid</a><a href="#shop" data-f="newborn">Newborn</a><a href="#shop" data-f="acc">Accessories</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#" data-track>Track order</a>
+  </nav>
+</header>
 
 <style>
 .hero{position:relative;padding:0;background:radial-gradient(ellipse at 70% 40%,#3a2a0f 0%,#0a0908 60%);overflow:hidden;border-bottom:1px solid var(--line)}
@@ -116,22 +129,19 @@ header{position:sticky;top:0;z-index:40;background:#0a0908ee;backdrop-filter:blu
 </div></div>
 
 <style>
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.col{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:4/3.4;cursor:pointer;background:var(--card);text-align:left;padding:0;color:var(--ink);font:inherit}
-.col img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.col:hover img{transform:scale(1.05)}.col:hover{border-color:var(--gold)}
-.col span{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:30px 16px 14px;background:linear-gradient(transparent,#000d);font-weight:600;font-size:17px}
-.col span svg{color:var(--gold);border:1px solid var(--gold);border-radius:50%;padding:3px;width:26px;height:26px}
-@media(max-width:860px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.cols{gap:10px}.col span{font-size:14px;padding:24px 10px 10px}}
+.trend{position:relative}
+.tr-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.tr-track::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:0;font:inherit;color:var(--ink)}
+.tcard img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.tcard:hover img{transform:scale(1.06)}
+.tcard span{position:absolute;left:12%;right:12%;bottom:18px;background:#0a0908e6;border:1px solid var(--gold);color:var(--gold);font:700 15px Cinzel,serif;letter-spacing:.12em;padding:12px 6px;text-align:center;border-radius:4px}
+.tnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid var(--line);background:#0a0908d9;color:var(--ink);font-size:22px;cursor:pointer;z-index:2;border-radius:4px}.tnav:hover{color:var(--gold);border-color:var(--gold)}
+.tprev{left:-6px}.tnext{right:-6px}
+@media(max-width:860px){.tcard{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:420px){.tr-track{gap:10px}.tcard{flex-basis:calc((100% - 10px)/2)}.tcard span{font-size:12px;left:8%;right:8%;padding:10px 4px}}
 </style>
 <section id="collections"><div class="wrap">
-  <div class="sh"><h2>Our Collections</h2><p>Explore our exclusive fashion collections crafted for every style and occasion.</p></div>
-  <div class="cols">
-    <button class="col" data-f="men"><img src="images/men.jpg" alt=""><span>Men's Collection<svg class="ico"><use href="#i-arrow"/></svg></span></button>
-    <button class="col" data-f="women"><img src="images/women.jpg" alt=""><span>Women's Collection<svg class="ico"><use href="#i-arrow"/></svg></span></button>
-    <button class="col" data-f="street"><img src="images/street.jpg" alt=""><span>Streetwear<svg class="ico"><use href="#i-arrow"/></svg></span></button>
-    <button class="col" data-f="acc"><img src="images/acc.jpg" alt=""><span>Accessories<svg class="ico"><use href="#i-arrow"/></svg></span></button>
-  </div>
+  <div class="sh"><h2>Trending Categories</h2><p>Explore our collections crafted for every style and occasion.</p></div>
+  <div class="trend"><button class="tnav tprev" id="tPrev" aria-label="Previous categories">‹</button><div class="tr-track" id="tTrack"></div><button class="tnav tnext" id="tNext" aria-label="Next categories">›</button></div>
 </div></section>
 
 <style>
@@ -155,7 +165,7 @@ header{position:sticky;top:0;z-index:40;background:#0a0908ee;backdrop-filter:blu
 
 <style>
 .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
-.tabs button{min-height:40px;padding:0 18px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Jost;cursor:pointer}
+.tabs button{min-height:42px;padding:0 22px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px Jost;letter-spacing:.1em;cursor:pointer;transition:.2s}.tabs button:hover{border-color:var(--gold)}
 .tabs button.on{background:var(--gold);color:#140f05;border-color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .pc{position:relative;border:1px solid var(--line);border-radius:10px;background:linear-gradient(#1c1813,#0e0c0a);padding:14px;display:flex;flex-direction:column}
@@ -170,7 +180,7 @@ header{position:sticky;top:0;z-index:40;background:#0a0908ee;backdrop-filter:blu
 .price b{color:var(--gold);font-size:18px;white-space:nowrap}.price s{color:var(--mute);font-size:13px;white-space:nowrap}
 .off{background:#d9b45a;color:#140f05;font:600 11px Jost;padding:1px 6px;border-radius:3px}
 .pc .btn{margin-top:auto;justify-content:center;background:transparent;color:var(--ink);min-height:42px;font-size:14px}.pc .btn:hover{background:var(--gold);color:#140f05}
-.pb{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}.pb .btn{padding:0 8px}.pc .btn.buy{background:var(--gold);color:#140f05}.pc .btn.buy:hover{background:var(--gold2)}
+.pb{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}.pb .btn{padding:0 8px;white-space:nowrap;gap:6px}.pc .btn.buy{background:var(--gold);color:#140f05}.pc .btn.buy:hover{background:var(--gold2)}
 .pc.out .im img{opacity:.4;filter:grayscale(1)}.pc .btn:disabled{opacity:.5;cursor:not-allowed}.pc .btn:disabled:hover{background:transparent;color:var(--ink)}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
 .note{text-align:center;color:var(--mute);font-size:13px;margin-top:18px}
@@ -178,7 +188,7 @@ header{position:sticky;top:0;z-index:40;background:#0a0908ee;backdrop-filter:blu
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc{padding:10px}.new{top:16px;left:16px}.heart{top:12px;right:12px}}
 </style>
 <section id="shop"><div class="wrap">
-  <div class="sh"><h2>Featured Collection</h2><p>Handpicked styles from our latest premium collection.</p></div>
+  <div class="sh"><h2>New Arrivals</h2><p>Handpicked styles from our latest premium collection.</p></div>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
   </div></section>
@@ -289,7 +299,15 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
 .gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:24px;cursor:pointer}.gp{left:8px}.gn{right:8px}
 .gdots{display:flex;gap:6px;justify-content:center;margin-top:8px}.gdots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}.gdots button.on{background:var(--gold)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{min-width:48px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Jost;cursor:pointer}.opts button.on{border-color:var(--gold);background:var(--gold);color:#140f05}
-.wa-fab{position:fixed;right:16px;bottom:16px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 6px 18px #0008}
+.help{position:fixed;right:14px;bottom:16px;z-index:50;display:flex;gap:10px;align-items:flex-end}
+.fab{width:54px;height:54px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 6px 18px #0008;animation:pop 2.6s ease-in-out infinite}.fab.wa{background:#25d366}.fab.ms{background:linear-gradient(135deg,#0099ff,#a033ff);animation-delay:1.3s}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.help-b{position:absolute;right:0;bottom:66px;background:#111;color:#fff;border:1px solid var(--gold);font:600 14px Jost;padding:7px 14px;border-radius:18px;white-space:nowrap;transition:opacity .4s}.help-b::after{content:"";position:absolute;right:22px;bottom:-6px;width:10px;height:10px;background:#111;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg)}.help-b.hid{opacity:0;pointer-events:none}
+.bnav{display:none}
+@media(max-width:860px){body{padding-bottom:64px}.help{bottom:78px}.toast{bottom:84px!important}
+.bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:#0a0908f5;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bnav a,.bnav button{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 0;min-height:60px;background:none;border:0;color:var(--ink);font:500 11px Jost;cursor:pointer}.bnav a:hover,.bnav button:hover{color:var(--gold)}
+.bnav i{position:absolute;top:4px;left:calc(50% + 6px);font-style:normal;min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:#140f05;font:600 10px/17px Jost;text-align:center;padding:0 4px}}
 @media(max-width:600px){.box{padding:16px}.modal{padding:8px}.box{max-height:96vh}}
 .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--gold);color:#140f05;padding:10px 18px;border-radius:6px;font-weight:600;z-index:90;transition:transform .3s}.toast.show{transform:translate(-50%,0)}
 </style>
@@ -359,7 +377,8 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
   <p class="err" id="pdErr" role="alert"></p>
   <div class="pb" style="margin-top:6px"><button class="btn buy" id="pdBuy"><svg class="ico"><use href="#i-bag"/></svg>Buy now</button><button class="btn ghost" id="pdAdd" aria-label="Add to cart"><svg class="ico"><use href="#i-cart"/></svg></button></div>
 </div></div>
-<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp support"><i class="fa-brands fa-whatsapp"></i></a>
+<div class="help"><span class="help-b" id="helpB">Need help?</span><a class="fab wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp support"><i class="fa-brands fa-whatsapp"></i></a><a class="fab ms" id="msFab" href="https://m.me/61597486587980" target="_blank" rel="noopener" aria-label="Messenger support"><i class="fa-brands fa-facebook-messenger"></i></a></div>
+<nav class="bnav" aria-label="Quick menu"><a href="#home"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></a><button id="bWish"><svg class="ico"><use href="#i-heart"/></svg><span>Wishlist</span><i data-wc>0</i></button><button id="bCart"><svg class="ico"><use href="#i-cart"/></svg><span>Cart</span><i data-cc>0</i></button><button data-track><svg class="ico"><use href="#i-user"/></svg><span>My orders</span></button></nav>
 <div class="modal" id="mSearch"><div class="box">
   <div class="row"><h3>Search</h3><button class="x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
   <input id="sIn" placeholder="Search jackets, hoodies, watches…" aria-label="Search products">
@@ -369,15 +388,17 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
 
 <script>
 {
-const CONFIG={whatsapp:"8801909418827",currency:"৳",ship_in:70,ship_out:130};
+const CONFIG={whatsapp:"8801909418827",messenger:"61597486587980",currency:"৳",ship_in:70,ship_out:130};
 let P=[],loaded=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const CATS=[["all","All"],["men","Men"],["women","Women"],["street","Streetwear"],["acc","Accessories"]];
+const CATS=[["men","Men"],["women","Women"],["kid","Kid"],["newborn","Newborn"],["acc","Accessories"]];
+const CAT_IMG={men:"images/men.jpg",women:"images/women.jpg",street:"images/street.jpg",acc:"images/acc.jpg"};
+const TREND=[["men","Men"],["women","Women"],["kid","Kid"],["newborn","Newborn"],["street","Streetwear"],["acc","Accessories"]];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const money=v=>CONFIG.currency+v.toLocaleString("en-IN");
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let cart=load("ts_cart",{}),wish=load("ts_wish",[]),filter="all";
+let cart=load("ts_cart",{}),wish=load("ts_wish",[]),filter="men";
 const byId=id=>P.find(p=>p.id===id);
 
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1800)}
@@ -390,10 +411,11 @@ function card(p){const off=p.o>p.p?Math.round((1-p.p/p.o)*100):0,out=p.stock===f
  <h3 data-view="${esc(p.id)}" style="cursor:pointer">${esc(p.n)}</h3>
  <div class="price"><b>${money(p.p)}</b>${off?`<s>${money(p.o)}</s><span class="off">-${off}%</span>`:""}</div>
  ${out?'<button class="btn" disabled>Stock out</button>':`<div class="pb"><button class="btn buy" data-buy="${esc(p.id)}"><svg class="ico"><use href="#i-bag"/></svg>Buy now</button><button class="btn" data-add="${esc(p.id)}" aria-label="Add to cart"><svg class="ico"><use href="#i-cart"/></svg></button></div>`}</article>`}
-function renderGrid(){const list=P.filter(p=>filter==="all"||p.c===filter);$("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">${loaded?"No products here yet.":"Loading products…"}</p>`}
+function inCat(p,f){return f==="all"||p.c===f||(f==="men"&&p.c==="street")}
+function renderGrid(){const list=P.filter(p=>inCat(p,filter));$("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">${loaded?"No products here yet.":"Loading products…"}</p>`}
 function setFilter(f){filter=f;renderTabs();renderGrid()}
 
-function counts(){$("#cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);$("#wishCount").textContent=wish.length}
+function counts(){const c=Object.values(cart).reduce((a,b)=>a+b,0);$$("[data-cc]").forEach(e=>e.textContent=c);$$("[data-wc]").forEach(e=>e.textContent=wish.length)}
 function subtotal(){return Object.entries(cart).reduce((s,[id,q])=>s+(byId(id)?byId(id).p*q:0),0)}
 function add(id){cart[id]=(cart[id]||0)+1;save("ts_cart",cart);counts();toast("Added to cart");if(mode==="cart"&&$("#drawer").classList.contains("open"))renderDrawer()}
 let mode="cart";
@@ -439,7 +461,7 @@ document.addEventListener("click",e=>{
  else if(t.id==="goCheckout"){openCheckout()}
  else if(t.id==="goShop"){closeAll()}
 });
-$("#cartBtn").onclick=()=>openDrawer("cart");$("#wishBtn").onclick=()=>openDrawer("wish");
+$("#cartBtn").onclick=$("#bCart").onclick=()=>openDrawer("cart");$("#wishBtn").onclick=$("#bWish").onclick=()=>openDrawer("wish");
 $("#dClose").onclick=closeAll;$("#scrim").onclick=closeAll;
 $("#menuBtn").onclick=()=>$("#links").classList.toggle("open");
 $$("#links a").forEach(a=>a.addEventListener("click",()=>$("#links").classList.remove("open")));
@@ -497,14 +519,26 @@ $("#subForm").onsubmit=e=>{e.preventDefault();const v=e.target[0].value;const l=
 $("#cForm").onsubmit=e=>{e.preventDefault();const [n,em,s,m]=[...e.target.elements];const txt=`Hi TS Empire,\nName: ${n.value}\nEmail: ${em.value}\nSubject: ${s.value}\n${m.value}`;
  $("#cMsg").innerHTML=`Message ready. <a style="color:var(--gold);text-decoration:underline" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}">Open WhatsApp to send it</a>`};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.view)openProd(e.target.dataset.view)});
-function setFab(){$("#waFab").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi TS Empire, I need help.")}`}
+function renderTrend(){const cards=TREND.map(([k,l])=>{const img=CAT_IMG[k]||(P.find(p=>p.c===k)||{}).img;return img?`<button class="tcard" data-f="${k}"><img src="${esc(img)}" alt="" loading="lazy"><span>${l.toUpperCase()}</span></button>`:""}).join("");$("#tTrack").innerHTML=cards}
+function tStep(d){const tr=$("#tTrack"),c=tr.firstElementChild;if(!c)return;const w=c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).gap||0);
+ if(d>0&&tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0,behavior:"smooth"});else tr.scrollBy({left:d*w,behavior:"smooth"})}
+$("#tPrev").onclick=()=>tStep(-1);$("#tNext").onclick=()=>tStep(1);
+let tAuto=null;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tStart(){if(reduce)return;clearInterval(tAuto);tAuto=setInterval(()=>{if(!document.hidden)tStep(1)},3500)}
+["pointerdown","touchstart","mouseenter"].forEach(ev=>$("#tTrack").addEventListener(ev,()=>clearInterval(tAuto),{passive:true}));
+["mouseleave","touchend"].forEach(ev=>$("#tTrack").addEventListener(ev,()=>setTimeout(tStart,4000),{passive:true}));
+function renderAnn(list){if(!list||!list.length)return;const t=list.map(x=>`<span>${esc(x)}</span>`).join("");$("#annTrack").innerHTML=`<div class="ann-g">${t}</div><div class="ann-g" aria-hidden="true">${t}</div>`}
+setTimeout(()=>$("#helpB").classList.add("hid"),6000);
+function setFab(){$("#msFab").href=`https://m.me/${CONFIG.messenger}`;$("#waFab").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi TS Empire, I need help.")}`}
 function setZones(){setFab();$("#coForm").zone.innerHTML=`<option value="${CONFIG.ship_in}">Inside Dhaka (${money(CONFIG.ship_in)})</option><option value="${CONFIG.ship_out}">Outside Dhaka (${money(CONFIG.ship_out)})</option>`}
-renderTabs();renderGrid();counts();setZones();
+renderTabs();renderGrid();renderTrend();tStart();counts();setZones();
 fetch("shop.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  P=(d.products||[]).filter(p=>p&&p.id&&p.n);const s=d.settings||{};
  if(s.whatsapp)CONFIG.whatsapp=String(s.whatsapp).replace(/\D/g,"");
  if(+s.ship_in>=0&&s.ship_in!=="")CONFIG.ship_in=+s.ship_in;if(+s.ship_out>=0&&s.ship_out!=="")CONFIG.ship_out=+s.ship_out;
- loaded=true;renderGrid();setZones();counts();
+ if(s.messenger)CONFIG.messenger=String(s.messenger).trim().replace(/^https?:\/\/(www\.)?(m\.me|facebook\.com)\//,"").replace(/^profile\.php\?id=/,"");
+ if(Array.isArray(s.announce))renderAnn(s.announce.filter(Boolean));
+ loaded=true;renderGrid();renderTrend();setZones();counts();
 }).catch(()=>{loaded=true;$("#grid").innerHTML='<p class="empty">Products could not load. Please refresh.</p>'});
 }
 </script>

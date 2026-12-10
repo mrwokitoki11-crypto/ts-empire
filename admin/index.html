@@ -94,6 +94,8 @@ input,select{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:#0
         <div><label class="l" for="sIn">Inside Dhaka charge (৳)</label><input id="sIn" type="number" min="0" inputmode="numeric"></div>
         <div><label class="l" for="sOut">Outside Dhaka charge (৳)</label><input id="sOut" type="number" min="0" inputmode="numeric"></div>
       </div>
+      <div style="margin-top:10px"><label class="l" for="sMs">Messenger (Facebook page ID or m.me link)</label><input id="sMs" placeholder="61597486587980"></div>
+      <div style="margin-top:10px"><label class="l" for="sAnn">Top moving text (one message per line)</label><textarea id="sAnn" rows="3" style="width:100%;font:16px Jost,sans-serif;color:var(--ink);background:#0f0d0b;border:1px solid var(--line);border-radius:6px;padding:10px 12px"></textarea></div>
     </section>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <h2 style="font-size:20px">Products <span id="pc" style="color:var(--mute);font:500 15px Jost"></span></h2>
@@ -112,7 +114,7 @@ input,select{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:#0
 <script>
 {
 const OWNER="mrwokitoki11-crypto",REPO="ts-empire",BRANCHES=["main","gh-pages"],FILE="shop.json";
-const CATS=[["men","Men"],["women","Women"],["street","Streetwear"],["acc","Accessories"]];
+const CATS=[["men","Men"],["women","Women"],["kid","Kid"],["newborn","Newborn"],["street","Streetwear (shows in Men)"],["acc","Accessories"]];
 const SIZE_PRESET=["S","M","L","XL","XXL"];
 const COLOR_HEX={black:"#111",white:"#f5f5f5",navy:"#1f2a4d",grey:"#808080",gray:"#808080",beige:"#d8c3a0",gold:"#d4af37",red:"#c62828",blue:"#1e5bd8",green:"#2e7d32",brown:"#6d4c41",maroon:"#6a1b2a",pink:"#e91e63",cream:"#f3e5c0",olive:"#6b6b2a",silver:"#c0c0c0",purple:"#6a1b9a",yellow:"#f2c200",orange:"#ef6c00",sky:"#87ceeb"};
 const $=s=>document.querySelector(s);
@@ -188,7 +190,7 @@ function card(p,i){
   </article>`;
 }
 function render(){
-  const s=data.settings;$("#sWa").value=s.whatsapp||"";$("#sIn").value=s.ship_in??70;$("#sOut").value=s.ship_out??130;
+  const s=data.settings;$("#sWa").value=s.whatsapp||"";$("#sMs").value=s.messenger||"61597486587980";$("#sAnn").value=(s.announce||["Step into the festive season with TS Empire","Cash on delivery all over Bangladesh","Order on WhatsApp: +880 1909 418 827"]).join("\n");$("#sIn").value=s.ship_in??70;$("#sOut").value=s.ship_out??130;
   $("#pc").textContent=`(${data.products.length})`;
   $("#list").innerHTML=data.products.length?data.products.map(card).join(""):'<p class="empty">No products. Tap + Add product.</p>';
 }
@@ -231,7 +233,7 @@ $("#list").addEventListener("click",e=>{
   else if(d.del!==undefined){const i=+d.del;if(!d.sure){t.dataset.sure=1;t.textContent="Tap again to delete";setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent="Delete product"}},3000);return}
     data.products.splice(i,1);touch();rerender()}
 });
-["sWa","sIn","sOut"].forEach(id=>$("#"+id).addEventListener("input",()=>touch()));
+["sWa","sIn","sOut","sMs","sAnn"].forEach(id=>$("#"+id).addEventListener("input",()=>touch()));
 $("#addTop").onclick=()=>{data.products.unshift(norm({id:"p"+Date.now(),n:"New product",c:"men",imgs:[],fit:false,p:0,o:0,nw:true,stock:true,sizes:SIZE_PRESET.slice(),colors:[{n:"Black",on:true}]}));
   touch(0);render();window.scrollTo({top:$("#list").offsetTop-80,behavior:"smooth"})};
 
@@ -252,7 +254,7 @@ $("#save").onclick=async()=>{
     const todo=[];data.products.forEach(p=>p.imgs.forEach((s,k)=>{if(s.startsWith("data:"))todo.push([p,k])}));
     let n=0;for(const [p,k] of todo){n++;setStatus($("#status"),`Uploading photo ${n}/${todo.length}…`);
       const path=`images/${p.id}-${Date.now()}-${k}.jpg`;await putFile(path,p.imgs[k].split(",")[1],"Admin: upload photo");local[path]=p.imgs[k];p.imgs[k]=path}
-    data.settings={whatsapp:$("#sWa").value.replace(/\D/g,""),ship_in:Math.max(0,+$("#sIn").value||0),ship_out:Math.max(0,+$("#sOut").value||0)};
+    data.settings={whatsapp:$("#sWa").value.replace(/\D/g,""),ship_in:Math.max(0,+$("#sIn").value||0),ship_out:Math.max(0,+$("#sOut").value||0),messenger:$("#sMs").value.trim(),announce:$("#sAnn").value.split("\n").map(x=>x.trim()).filter(Boolean)};
     setStatus($("#status"),"Saving products…");
     const clean={settings:data.settings,products:data.products.map(({_dirty,...p})=>({...p,n:p.n.trim(),img:p.imgs[0]}))};
     await putFile(FILE,toB64(JSON.stringify(clean,null,1)),"Admin: update products");
