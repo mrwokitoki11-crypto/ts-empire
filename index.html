@@ -68,7 +68,7 @@ header{position:sticky;top:0;z-index:40;background:#0a0908ee;backdrop-filter:blu
 <header><div class="wrap nav">
   <a class="brand" href="#home"><img src="images/logo.jpg" alt="TS Empire logo"><span><b>TS EMPIRE</b><small>LUXURY FASHION HOUSE</small></span></a>
   <nav class="links" id="links">
-    <a href="#home">Home</a><a href="#shop" data-f="all">Shop</a><a href="#shop" data-f="men">Men</a><a href="#shop" data-f="women">Women</a><a href="#shop" data-f="acc">Accessories</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#shop" data-f="all">Shop</a><a href="#shop" data-f="men">Men</a><a href="#shop" data-f="women">Women</a><a href="#shop" data-f="acc">Accessories</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#" data-track>Track order</a>
   </nav>
   <div class="tools">
     <button id="searchBtn" aria-label="Search"><svg class="ico"><use href="#i-search"/></svg></button>
@@ -243,7 +243,7 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
   <div class="fg">
     <div class="fb"><img src="images/logo.jpg" alt="TS Empire"></div>
     <div><h4>Quick links</h4><a href="#home">Home</a><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#about">About us</a><a href="#contact">Contact</a></div>
-    <div><h4>Customer support</h4><a href="#contact">FAQs</a><a href="#contact">Shipping &amp; delivery</a><a href="#contact">Returns &amp; refunds</a><a href="#contact">Size guide</a><a href="#contact">Privacy policy</a></div>
+    <div><h4>Customer support</h4><a href="#" data-track>Track order</a><a href="#contact">FAQs</a><a href="#contact">Shipping &amp; delivery</a><a href="#contact">Returns &amp; refunds</a><a href="#contact">Size guide</a><a href="#contact">Privacy policy</a></div>
     <div><h4>Follow us</h4><div class="soc"><a href="https://www.facebook.com/profile.php?id=61597486587980" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/ts.empire.bd" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.tiktok.com/@tsempire.official" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://t.me/Ts_Empire_official" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a></div></div>
   </div>
   <div class="copy"><span>© 2026 TS EMPIRE. All rights reserved.</span><i>Style • Class • Identity</i></div>
@@ -272,6 +272,18 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
 .sum{font-size:14px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:10px 12px}
 .sres{display:grid;gap:8px;margin-top:12px}.sres button{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink);cursor:pointer;font:inherit}
 .sres img{width:48px;height:48px;object-fit:cover;border-radius:4px}
+.co h4,#mTrack h4{font:600 16px Jost,sans-serif;color:var(--ink);margin:18px 0 10px}.co .sub{color:var(--mute);margin:-6px 0 4px;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radios{display:grid;gap:8px}.radios label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.radios input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}.err{color:#e5484d;font-size:14px;min-height:1.2em;margin:10px 0 0}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.it img{width:56px;height:56px;border-radius:6px;object-fit:cover;background:#1c1813}
+.it b{font-weight:500;font-size:14px;display:block}.it small{color:var(--gold)}.it .two{margin-top:8px}.it select{min-height:40px;padding:6px 10px;font-size:15px}
+.osum{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}.osum .tot{font-size:18px;margin-top:4px}.osum .tot b{font-size:22px}
+.btn.place{width:100%;justify-content:center;margin-top:12px;min-height:50px;font-size:16px}
+.okc{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#140f05;font:700 34px/64px Jost;margin:0 auto 10px}.oid{color:var(--mute)}.oid b{color:var(--gold);font-size:18px}
+.mo{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;font-size:14px}.mo b{color:var(--gold)}
+.wa-fab{position:fixed;right:16px;bottom:16px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 6px 18px #0008}
+@media(max-width:600px){.box{padding:16px}.modal{padding:8px}.box{max-height:96vh}}
 .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--gold);color:#140f05;padding:10px 18px;border-radius:6px;font-weight:600;z-index:90;transition:transform .3s}.toast.show{transform:translate(-50%,0)}
 </style>
 <div class="scrim" id="scrim"></div>
@@ -280,27 +292,57 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
   <div class="db" id="dBody"></div>
   <div class="df" id="dFoot"></div>
 </aside>
-<div class="modal" id="mCheckout"><div class="box">
+<div class="modal" id="mCheckout"><div class="box co">
   <div class="row"><h3>Checkout</h3><button class="x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
-  <form class="fgrid" id="coForm">
-    <input name="name" required placeholder="Full name" aria-label="Full name">
-    <input name="phone" required inputmode="tel" placeholder="Phone number" aria-label="Phone number">
-    <textarea name="addr" required rows="2" placeholder="Full address" aria-label="Full address"></textarea>
-    <select name="zone" aria-label="Delivery area"><option value="70">Inside Dhaka (৳70)</option><option value="130">Outside Dhaka (৳130)</option></select>
-    <div class="pay">
-      <label><input type="radio" name="pay" value="Cash on Delivery" checked>Cash on delivery</label>
-      <label><input type="radio" name="pay" value="bKash">bKash</label>
-      <label><input type="radio" name="pay" value="Nagad">Nagad</label>
+  <p class="sub">Complete your order information</p>
+  <form id="coForm" novalidate>
+    <h4>1. Customer details</h4>
+    <div class="fgrid">
+      <input name="name" required autocomplete="name" placeholder="Full name" aria-label="Full name">
+      <input name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number (01XXXXXXXXX)" aria-label="Phone number">
+      <input name="email" type="email" autocomplete="email" placeholder="Email address (optional)" aria-label="Email address">
     </div>
-    <div class="sum" id="coSum"></div>
-    <button class="btn" style="justify-content:center">Place order <svg class="ico"><use href="#i-arrow"/></svg></button>
+    <h4>2. Delivery address</h4>
+    <div class="fgrid">
+      <textarea name="addr" required rows="2" autocomplete="street-address" placeholder="Full address (house, road, area)" aria-label="Full address"></textarea>
+      <div class="two"><input name="city" required placeholder="City / District" aria-label="City or district"><input name="zip" inputmode="numeric" placeholder="Postal code" aria-label="Postal code"></div>
+      <select name="zone" aria-label="Delivery area"></select>
+    </div>
+    <h4>3. Product details</h4>
+    <div id="coItems"></div>
+    <h4>4. Payment method</h4>
+    <div class="radios">
+      <label><input type="radio" name="pay" value="Cash on Delivery" checked><span>Cash on delivery</span></label>
+      <label><input type="radio" name="pay" value="bKash"><span>bKash</span></label>
+      <label><input type="radio" name="pay" value="Nagad"><span>Nagad</span></label>
+    </div>
+    <p class="hint" id="payHint"></p>
+    <div class="osum">
+      <h4 style="margin-top:0">Order summary</h4>
+      <div class="row"><span>Subtotal</span><span id="sSub"></span></div>
+      <div class="row"><span>Delivery charge</span><span id="sShip"></span></div>
+      <div class="row tot"><span>Total</span><b id="sTot"></b></div>
+    </div>
+    <p class="err" id="coErr" role="alert"></p>
+    <button class="btn place">Place order</button>
+    <p class="hint" style="text-align:center">Secure shopping • TS EMPIRE</p>
   </form>
 </div></div>
 <div class="modal" id="mDone"><div class="box" style="text-align:center">
-  <h3>Order ready</h3>
-  <p style="color:var(--mute)" id="doneTxt"></p>
-  <div class="cta"><a class="btn" id="waLink" href="#">Confirm on WhatsApp</a><button class="btn ghost" id="copyBtn">Copy order</button><button class="btn ghost" data-close>Close</button></div>
+  <div class="okc">✓</div>
+  <h3>Order placed!</h3>
+  <p class="oid">Order ID: <b id="doneId"></b></p>
+  <div class="sum" id="doneSum" style="text-align:left"></div>
+  <p class="hint">Last step: send your order to us on WhatsApp. We confirm it there and share delivery updates.</p>
+  <div class="cta" style="margin-top:12px"><a class="btn" id="waLink" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Send order on WhatsApp</a><button class="btn ghost" id="copyBtn">Copy order</button><button class="btn ghost" data-close>Close</button></div>
 </div></div>
+<div class="modal" id="mTrack"><div class="box">
+  <div class="row"><h3>Track order</h3><button class="x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <form id="trForm" class="fgrid"><input name="oid" required placeholder="Order ID (e.g. TS123456)" aria-label="Order ID"><button class="btn" style="justify-content:center"><i class="fa-brands fa-whatsapp"></i> Ask status on WhatsApp</button></form>
+  <h4>Your orders on this device</h4>
+  <div id="myOrders"></div>
+</div></div>
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp support"><i class="fa-brands fa-whatsapp"></i></a>
 <div class="modal" id="mSearch"><div class="box">
   <div class="row"><h3>Search</h3><button class="x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
   <input id="sIn" placeholder="Search jackets, hoodies, watches…" aria-label="Search products">
@@ -349,13 +391,21 @@ function renderDrawer(){
 function openDrawer(m){mode=m;renderDrawer();$("#drawer").classList.add("open");$("#scrim").classList.add("open")}
 function closeAll(){$("#drawer").classList.remove("open");$("#scrim").classList.remove("open");$$(".modal").forEach(m=>m.classList.remove("open"))}
 
-function coSummary(){const ship=+$("#coForm").zone.value;const lines=Object.entries(cart).filter(([id])=>byId(id)).map(([id,q])=>`${byId(id).n} × ${q} = ${money(byId(id).p*q)}`);
- $("#coSum").innerHTML=lines.map(l=>`<div>${l}</div>`).join("")+`<div>Delivery: ${money(ship)}</div><div class="row" style="margin-top:6px"><span>Total</span><b>${money(subtotal()+ship)}</b></div>`;return {lines,ship}}
+const SIZES=["S","M","L","XL","XXL"],COLORS=["Black","White","Navy","Grey","Beige","Gold"];let coOpt={};
+function coLines(){return Object.entries(cart).filter(([id])=>byId(id)).map(([id,q])=>({id,q,p:byId(id)}))}
+function renderCoItems(){$("#coItems").innerHTML=coLines().map(({id,q,p})=>{const o=coOpt[id]||(coOpt[id]={s:p.c==="acc"?"Free size":"",c:""});
+ return `<div class="it"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.n)} × ${q}</b><small>${money(p.p*q)}</small>
+ <div class="two"><select data-opt="s" data-id="${esc(id)}" aria-label="Size">${p.c==="acc"?`<option>Free size</option>`:`<option value="">Select size</option>`+SIZES.map(s=>`<option${o.s===s?" selected":""}>${s}</option>`).join("")}</select>
+ <select data-opt="c" data-id="${esc(id)}" aria-label="Color"><option value="">Select color</option>${COLORS.map(c=>`<option${o.c===c?" selected":""}>${c}</option>`).join("")}</select></div></div></div>`}).join("")}
+function coSummary(){const ship=+$("#coForm").zone.value||0,sub=subtotal();$("#sSub").textContent=money(sub);$("#sShip").textContent=money(ship);$("#sTot").textContent=money(sub+ship);
+ const lines=coLines().map(({id,q,p})=>{const o=coOpt[id]||{};return `${p.n} × ${q} (Size: ${o.s||"-"}, Color: ${o.c||"-"}) = ${money(p.p*q)}`});return {lines,ship}}
+function openCheckout(){closeAll();renderCoItems();coSummary();payHint();$("#coErr").textContent="";$("#mCheckout").classList.add("open");$("#mCheckout .box").scrollTop=0}
+function payHint(){const v=$("#coForm").pay.value;$("#payHint").textContent=v==="Cash on Delivery"?"Pay when you receive the product.":`We will send our ${v} number on WhatsApp after you place the order.`}
 let orderText="";
 
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-buy],[data-add],[data-wish],[data-tab],[data-f],[data-q],[data-rm],[data-mv],[data-close],#goCheckout,#goShop");if(!t)return;
- if(t.dataset.buy){const id=t.dataset.buy;cart[id]=Math.max(cart[id]||0,1);save("ts_cart",cart);counts();closeAll();coSummary();$("#mCheckout").classList.add("open")}
+ if(t.dataset.buy){const id=t.dataset.buy;cart[id]=Math.max(cart[id]||0,1);save("ts_cart",cart);counts();openCheckout()}
  else if(t.dataset.add){add(t.dataset.add)}
  else if(t.dataset.wish){const id=t.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save("ts_wish",wish);counts();t.classList.toggle("on");toast(wish.includes(id)?"Saved to wishlist":"Removed from wishlist")}
  else if(t.dataset.tab){setFilter(t.dataset.tab)}
@@ -364,7 +414,7 @@ document.addEventListener("click",e=>{
  else if(t.dataset.rm){delete cart[t.dataset.rm];save("ts_cart",cart);counts();renderDrawer()}
  else if(t.dataset.mv){add(t.dataset.mv)}
  else if(t.hasAttribute("data-close")){closeAll()}
- else if(t.id==="goCheckout"){closeAll();coSummary();$("#mCheckout").classList.add("open")}
+ else if(t.id==="goCheckout"){openCheckout()}
  else if(t.id==="goShop"){closeAll()}
 });
 $("#cartBtn").onclick=()=>openDrawer("cart");$("#wishBtn").onclick=()=>openDrawer("wish");
@@ -373,11 +423,25 @@ $("#menuBtn").onclick=()=>$("#links").classList.toggle("open");
 $$("#links a").forEach(a=>a.addEventListener("click",()=>$("#links").classList.remove("open")));
 $("#moreBtn").onclick=()=>{const m=$("#more");m.classList.toggle("open");$("#moreBtn").firstChild.textContent=m.classList.contains("open")?"Read less ":"Read more "};
 $("#coForm").zone.onchange=coSummary;
-$("#coForm").onsubmit=e=>{e.preventDefault();const f=e.target,{lines,ship}=coSummary(),id="TS"+Date.now().toString().slice(-6);
- orderText=`New order ${id}\n${lines.join("\n")}\nDelivery: ${money(ship)}\nTotal: ${money(subtotal()+ship)}\nPayment: ${f.pay.value}\nName: ${f.name.value}\nPhone: ${f.phone.value}\nAddress: ${f.addr.value}`;
- $("#doneTxt").textContent=`Order ${id} for ${f.name.value}, total ${money(subtotal()+ship)} (${f.pay.value}). Tap below to send it to us on WhatsApp so we can confirm.`;
- $("#waLink").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(orderText)}`;
- cart={};save("ts_cart",cart);counts();f.reset();closeAll();$("#mDone").classList.add("open")};
+$("#coForm").addEventListener("change",e=>{const t=e.target;if(t.dataset.opt){(coOpt[t.dataset.id]=coOpt[t.dataset.id]||{})[t.dataset.opt]=t.value}if(t.name==="pay")payHint()});
+const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+$("#coForm").onsubmit=e=>{e.preventDefault();const f=e.target,err=$("#coErr");
+ if(!coLines().length){err.textContent="Your cart is empty.";return}
+ const miss=["name","phone","addr","city"].find(k=>!f[k].value.trim());if(miss){err.textContent="Please fill in your name, phone, address and city.";f[miss].focus();return}
+ if(!/^(\+?88)?01[3-9]\d{8}$/.test(f.phone.value.replace(/[\s-]/g,""))){err.textContent="Please enter a valid Bangladeshi phone number.";f.phone.focus();return}
+ const noOpt=coLines().find(({id})=>!(coOpt[id]||{}).s||!(coOpt[id]||{}).c);if(noOpt){err.textContent=`Please select size and color for ${noOpt.p.n}.`;return}
+ const {lines,ship}=coSummary(),total=subtotal()+ship,id="TS"+Date.now().toString().slice(-6);
+ orderText=`New order ${id}\n\n${lines.join("\n")}\nDelivery: ${money(ship)}\nTotal: ${money(total)}\nPayment: ${f.pay.value}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}${f.email.value.trim()?`\nEmail: ${f.email.value.trim()}`:""}\nAddress: ${f.addr.value.trim()}, ${f.city.value.trim()}${f.zip.value.trim()?" - "+f.zip.value.trim():""}`;
+ $("#doneId").textContent=id;$("#doneSum").innerHTML=lines.map(l=>`<div>${esc(l)}</div>`).join("")+`<div class="row" style="margin-top:6px"><span>Total (${esc(f.pay.value)})</span><b>${money(total)}</b></div>`;
+ $("#waLink").href=wa(orderText);
+ const my=load("ts_orders",[]);my.unshift({id,total,date:new Date().toLocaleDateString("en-GB"),items:lines.length});save("ts_orders",my.slice(0,20));
+ cart={};coOpt={};save("ts_cart",cart);counts();f.reset();closeAll();$("#mDone").classList.add("open")};
+function openTrack(){closeAll();const my=load("ts_orders",[]);$("#trForm").oid.value=my[0]?my[0].id:"";
+ $("#myOrders").innerHTML=my.length?my.map(o=>`<div class="mo"><span><b>${esc(o.id)}</b><br>${esc(o.date)}</span><span style="text-align:right">${money(+o.total||0)}<br><button class="rm" data-trk="${esc(o.id)}">Check status</button></span></div>`).join(""):'<p class="hint">No orders placed from this device yet.</p>';
+ $("#mTrack").classList.add("open")}
+$("#trForm").onsubmit=e=>{e.preventDefault();const v=e.target.oid.value.trim();if(v)window.open(wa(`Hi TS Empire, what is the status of my order ${v}?`),"_blank","noopener")};
+$("#myOrders").addEventListener("click",e=>{const b=e.target.closest("[data-trk]");if(b)window.open(wa(`Hi TS Empire, what is the status of my order ${b.dataset.trk}?`),"_blank","noopener")});
+$$("[data-track]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("#links").classList.remove("open");openTrack()}));
 $("#copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(orderText);toast("Order copied")}catch(err){toast("Copy not allowed here")}};
 $("#searchBtn").onclick=()=>{$("#mSearch").classList.add("open");$("#sIn").value="";doSearch();setTimeout(()=>$("#sIn").focus(),50)};
 function doSearch(){const q=$("#sIn").value.trim().toLowerCase();const r=P.filter(p=>!q||p.n.toLowerCase().includes(q));
@@ -387,7 +451,8 @@ $("#subForm").onsubmit=e=>{e.preventDefault();const v=e.target[0].value;const l=
 $("#cForm").onsubmit=e=>{e.preventDefault();const [n,em,s,m]=[...e.target.elements];const txt=`Hi TS Empire,\nName: ${n.value}\nEmail: ${em.value}\nSubject: ${s.value}\n${m.value}`;
  $("#cMsg").innerHTML=`Message ready. <a style="color:var(--gold);text-decoration:underline" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}">Open WhatsApp to send it</a>`};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
-function setZones(){$("#coForm").zone.innerHTML=`<option value="${CONFIG.ship_in}">Inside Dhaka (${money(CONFIG.ship_in)})</option><option value="${CONFIG.ship_out}">Outside Dhaka (${money(CONFIG.ship_out)})</option>`}
+function setFab(){$("#waFab").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi TS Empire, I need help.")}`}
+function setZones(){setFab();$("#coForm").zone.innerHTML=`<option value="${CONFIG.ship_in}">Inside Dhaka (${money(CONFIG.ship_in)})</option><option value="${CONFIG.ship_out}">Outside Dhaka (${money(CONFIG.ship_out)})</option>`}
 renderTabs();renderGrid();counts();setZones();
 fetch("shop.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  P=(d.products||[]).filter(p=>p&&p.id&&p.n);const s=d.settings||{};
