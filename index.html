@@ -282,6 +282,13 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
 .btn.place{width:100%;justify-content:center;margin-top:12px;min-height:50px;font-size:16px}
 .okc{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#140f05;font:700 34px/64px Jost;margin:0 auto 10px}.oid{color:var(--mute)}.oid b{color:var(--gold);font-size:18px}
 .mo{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;font-size:14px}.mo b{color:var(--gold)}
+.npic{position:absolute;right:8px;bottom:8px;background:#000b;color:var(--ink);font-size:11px;padding:2px 7px;border-radius:10px}.pc .im{position:relative}
+.pd .lbl{font-size:13px;color:var(--mute);margin:12px 0 6px}
+.gal{position:relative;margin-top:8px}.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;scrollbar-width:none;background:radial-gradient(circle at 50% 40%,#2a2318,#0e0c0a 70%)}.gtrack::-webkit-scrollbar{display:none}
+.gtrack img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;scroll-snap-align:center}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:24px;cursor:pointer}.gp{left:8px}.gn{right:8px}
+.gdots{display:flex;gap:6px;justify-content:center;margin-top:8px}.gdots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}.gdots button.on{background:var(--gold)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{min-width:48px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Jost;cursor:pointer}.opts button.on{border-color:var(--gold);background:var(--gold);color:#140f05}
 .wa-fab{position:fixed;right:16px;bottom:16px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 6px 18px #0008}
 @media(max-width:600px){.box{padding:16px}.modal{padding:8px}.box{max-height:96vh}}
 .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--gold);color:#140f05;padding:10px 18px;border-radius:6px;font-weight:600;z-index:90;transition:transform .3s}.toast.show{transform:translate(-50%,0)}
@@ -342,6 +349,16 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
   <h4>Your orders on this device</h4>
   <div id="myOrders"></div>
 </div></div>
+<div class="modal" id="mProd"><div class="box pd">
+  <div class="row"><h3 id="pdName" style="font-size:22px"></h3><button class="x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="gal"><div class="gtrack" id="gTrack"></div><button class="gnav gp" id="gPrev" aria-label="Previous photo">‹</button><button class="gnav gn" id="gNext" aria-label="Next photo">›</button></div>
+  <div class="gdots" id="gDots"></div>
+  <div class="price" id="pdPrice" style="margin:10px 0 4px"></div>
+  <div id="pdSizeW"><p class="lbl">Size</p><div class="opts" id="pdSizes"></div></div>
+  <div id="pdColW"><p class="lbl">Color</p><div class="opts" id="pdCols"></div></div>
+  <p class="err" id="pdErr" role="alert"></p>
+  <div class="pb" style="margin-top:6px"><button class="btn buy" id="pdBuy"><svg class="ico"><use href="#i-bag"/></svg>Buy now</button><button class="btn ghost" id="pdAdd" aria-label="Add to cart"><svg class="ico"><use href="#i-cart"/></svg></button></div>
+</div></div>
 <a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp support"><i class="fa-brands fa-whatsapp"></i></a>
 <div class="modal" id="mSearch"><div class="box">
   <div class="row"><h3>Search</h3><button class="x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
@@ -369,8 +386,8 @@ function renderTabs(){$("#tabs").innerHTML=CATS.map(([k,l])=>`<button data-tab="
 function card(p){const off=p.o>p.p?Math.round((1-p.p/p.o)*100):0,out=p.stock===false;return `<article class="pc${out?" out":""}">
  ${out?'<span class="new">Stock out</span>':p.nw?'<span class="new">New</span>':""}
  <button class="heart ${wish.includes(p.id)?"on":""}" data-wish="${esc(p.id)}" aria-label="Add to wishlist"><svg class="ico"><use href="#i-heart"/></svg></button>
- <div class="im" ${out?"":`data-add="${esc(p.id)}"`}><img class="${p.fit?"fit":""}" src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy"></div>
- <h3>${esc(p.n)}</h3>
+ <div class="im" data-view="${esc(p.id)}" role="button" tabindex="0" aria-label="View ${esc(p.n)}"><img class="${p.fit?"fit":""}" src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">${(p.imgs||[]).length>1?`<span class="npic">${p.imgs.length} photos</span>`:""}</div>
+ <h3 data-view="${esc(p.id)}" style="cursor:pointer">${esc(p.n)}</h3>
  <div class="price"><b>${money(p.p)}</b>${off?`<s>${money(p.o)}</s><span class="off">-${off}%</span>`:""}</div>
  ${out?'<button class="btn" disabled>Stock out</button>':`<div class="pb"><button class="btn buy" data-buy="${esc(p.id)}"><svg class="ico"><use href="#i-bag"/></svg>Buy now</button><button class="btn" data-add="${esc(p.id)}" aria-label="Add to cart"><svg class="ico"><use href="#i-cart"/></svg></button></div>`}</article>`}
 function renderGrid(){const list=P.filter(p=>filter==="all"||p.c===filter);$("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">${loaded?"No products here yet.":"Loading products…"}</p>`}
@@ -393,10 +410,14 @@ function closeAll(){$("#drawer").classList.remove("open");$("#scrim").classList.
 
 const SIZES=["S","M","L","XL","XXL"],COLORS=["Black","White","Navy","Grey","Beige","Gold"];let coOpt={};
 function coLines(){return Object.entries(cart).filter(([id])=>byId(id)).map(([id,q])=>({id,q,p:byId(id)}))}
-function renderCoItems(){$("#coItems").innerHTML=coLines().map(({id,q,p})=>{const o=coOpt[id]||(coOpt[id]={s:p.c==="acc"?"Free size":"",c:""});
+const pSizes=p=>Array.isArray(p.sizes)?p.sizes:(p.c==="acc"?[]:SIZES);
+const pColors=p=>(Array.isArray(p.colors)?p.colors.map(c=>typeof c==="string"?{n:c,on:true}:c):COLORS.map(n=>({n,on:true}))).filter(c=>c.on!==false&&c.n).map(c=>c.n);
+function needOpt(p){return {s:pSizes(p).length>0,c:pColors(p).length>0}}
+function renderCoItems(){$("#coItems").innerHTML=coLines().map(({id,q,p})=>{const o=coOpt[id]||(coOpt[id]={s:"",c:""}),sz=pSizes(p),cl=pColors(p);
+ if(sz.length===1&&!o.s)o.s=sz[0];if(cl.length===1&&!o.c)o.c=cl[0];
  return `<div class="it"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.n)} × ${q}</b><small>${money(p.p*q)}</small>
- <div class="two"><select data-opt="s" data-id="${esc(id)}" aria-label="Size">${p.c==="acc"?`<option>Free size</option>`:`<option value="">Select size</option>`+SIZES.map(s=>`<option${o.s===s?" selected":""}>${s}</option>`).join("")}</select>
- <select data-opt="c" data-id="${esc(id)}" aria-label="Color"><option value="">Select color</option>${COLORS.map(c=>`<option${o.c===c?" selected":""}>${c}</option>`).join("")}</select></div></div></div>`}).join("")}
+ <div class="two">${sz.length?`<select data-opt="s" data-id="${esc(id)}" aria-label="Size"><option value="">Select size</option>${sz.map(s=>`<option${o.s===s?" selected":""}>${esc(s)}</option>`).join("")}</select>`:`<span class="hint">Free size</span>`}
+ ${cl.length?`<select data-opt="c" data-id="${esc(id)}" aria-label="Color"><option value="">Select color</option>${cl.map(c=>`<option${o.c===c?" selected":""}>${esc(c)}</option>`).join("")}</select>`:""}</div></div></div>`}).join("")}
 function coSummary(){const ship=+$("#coForm").zone.value||0,sub=subtotal();$("#sSub").textContent=money(sub);$("#sShip").textContent=money(ship);$("#sTot").textContent=money(sub+ship);
  const lines=coLines().map(({id,q,p})=>{const o=coOpt[id]||{};return `${p.n} × ${q} (Size: ${o.s||"-"}, Color: ${o.c||"-"}) = ${money(p.p*q)}`});return {lines,ship}}
 function openCheckout(){closeAll();renderCoItems();coSummary();payHint();$("#coErr").textContent="";$("#mCheckout").classList.add("open");$("#mCheckout .box").scrollTop=0}
@@ -404,8 +425,9 @@ function payHint(){const v=$("#coForm").pay.value;$("#payHint").textContent=v===
 let orderText="";
 
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-buy],[data-add],[data-wish],[data-tab],[data-f],[data-q],[data-rm],[data-mv],[data-close],#goCheckout,#goShop");if(!t)return;
- if(t.dataset.buy){const id=t.dataset.buy;cart[id]=Math.max(cart[id]||0,1);save("ts_cart",cart);counts();openCheckout()}
+ const t=e.target.closest("[data-view],[data-buy],[data-add],[data-wish],[data-tab],[data-f],[data-q],[data-rm],[data-mv],[data-close],#goCheckout,#goShop");if(!t)return;
+ if(t.dataset.view){openProd(t.dataset.view)}
+ else if(t.dataset.buy){const id=t.dataset.buy;cart[id]=Math.max(cart[id]||0,1);save("ts_cart",cart);counts();openCheckout()}
  else if(t.dataset.add){add(t.dataset.add)}
  else if(t.dataset.wish){const id=t.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save("ts_wish",wish);counts();t.classList.toggle("on");toast(wish.includes(id)?"Saved to wishlist":"Removed from wishlist")}
  else if(t.dataset.tab){setFilter(t.dataset.tab)}
@@ -429,13 +451,37 @@ $("#coForm").onsubmit=e=>{e.preventDefault();const f=e.target,err=$("#coErr");
  if(!coLines().length){err.textContent="Your cart is empty.";return}
  const miss=["name","phone","addr","city"].find(k=>!f[k].value.trim());if(miss){err.textContent="Please fill in your name, phone, address and city.";f[miss].focus();return}
  if(!/^(\+?88)?01[3-9]\d{8}$/.test(f.phone.value.replace(/[\s-]/g,""))){err.textContent="Please enter a valid Bangladeshi phone number.";f.phone.focus();return}
- const noOpt=coLines().find(({id})=>!(coOpt[id]||{}).s||!(coOpt[id]||{}).c);if(noOpt){err.textContent=`Please select size and color for ${noOpt.p.n}.`;return}
+ const noOpt=coLines().find(({id,p})=>{const o=coOpt[id]||{},n=needOpt(p);return (n.s&&!pSizes(p).includes(o.s))||(n.c&&!pColors(p).includes(o.c))});if(noOpt){err.textContent=`Please select ${needOpt(noOpt.p).s?"size":""}${needOpt(noOpt.p).s&&needOpt(noOpt.p).c?" and ":""}${needOpt(noOpt.p).c?"color":""} for ${noOpt.p.n}.`;return}
  const {lines,ship}=coSummary(),total=subtotal()+ship,id="TS"+Date.now().toString().slice(-6);
  orderText=`New order ${id}\n\n${lines.join("\n")}\nDelivery: ${money(ship)}\nTotal: ${money(total)}\nPayment: ${f.pay.value}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}${f.email.value.trim()?`\nEmail: ${f.email.value.trim()}`:""}\nAddress: ${f.addr.value.trim()}, ${f.city.value.trim()}${f.zip.value.trim()?" - "+f.zip.value.trim():""}`;
  $("#doneId").textContent=id;$("#doneSum").innerHTML=lines.map(l=>`<div>${esc(l)}</div>`).join("")+`<div class="row" style="margin-top:6px"><span>Total (${esc(f.pay.value)})</span><b>${money(total)}</b></div>`;
  $("#waLink").href=wa(orderText);
  const my=load("ts_orders",[]);my.unshift({id,total,date:new Date().toLocaleDateString("en-GB"),items:lines.length});save("ts_orders",my.slice(0,20));
  cart={};coOpt={};save("ts_cart",cart);counts();f.reset();closeAll();$("#mDone").classList.add("open")};
+let pdId=null,pdSel={s:"",c:""};
+function openProd(id){const p=byId(id);if(!p)return;pdId=id;closeAll();const imgs=(p.imgs&&p.imgs.length?p.imgs:[p.img]);
+ $("#pdName").textContent=p.n;$("#gTrack").innerHTML=imgs.map((s,k)=>`<img src="${esc(s)}" alt="${esc(p.n)} photo ${k+1}">`).join("");
+ $("#gDots").innerHTML=imgs.length>1?imgs.map((s,k)=>`<button data-g="${k}" aria-label="Photo ${k+1}"${k?"":' class="on"'}></button>`).join(""):"";
+ $("#gPrev").style.display=$("#gNext").style.display=imgs.length>1?"":"none";
+ const off=p.o>p.p?Math.round((1-p.p/p.o)*100):0;$("#pdPrice").innerHTML=`<b>${money(p.p)}</b>${off?`<s>${money(p.o)}</s><span class="off">-${off}%</span>`:""}`;
+ const sz=pSizes(p),cl=pColors(p),o=coOpt[id]||{};pdSel={s:sz.includes(o.s)?o.s:(sz.length===1?sz[0]:""),c:cl.includes(o.c)?o.c:(cl.length===1?cl[0]:"")};
+ $("#pdSizeW").style.display=sz.length?"":"none";$("#pdColW").style.display=cl.length?"":"none";
+ $("#pdSizes").innerHTML=sz.map(s=>`<button data-ps="${esc(s)}" class="${pdSel.s===s?"on":""}">${esc(s)}</button>`).join("");
+ $("#pdCols").innerHTML=cl.map(c=>`<button data-pc="${esc(c)}" class="${pdSel.c===c?"on":""}">${esc(c)}</button>`).join("");
+ const out=p.stock===false;$("#pdBuy").disabled=$("#pdAdd").disabled=out;$("#pdBuy").lastChild.textContent=out?"Stock out":"Buy now";
+ $("#pdErr").textContent="";$("#mProd").classList.add("open");$("#gTrack").scrollLeft=0}
+function gGo(k){const tr=$("#gTrack"),n=tr.children.length;k=(k+n)%n;tr.scrollTo({left:k*tr.clientWidth,behavior:"smooth"})}
+$("#gTrack").addEventListener("scroll",()=>{const tr=$("#gTrack"),k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[...$("#gDots").children].forEach((d,i)=>d.classList.toggle("on",i===k))},{passive:true});
+$("#gPrev").onclick=()=>{const tr=$("#gTrack");gGo(Math.round(tr.scrollLeft/tr.clientWidth)-1)};
+$("#gNext").onclick=()=>{const tr=$("#gTrack");gGo(Math.round(tr.scrollLeft/tr.clientWidth)+1)};
+$("#gDots").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)gGo(+b.dataset.g)});
+$("#mProd").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")$("#gPrev").click();if(e.key==="ArrowRight")$("#gNext").click()});
+$("#pdSizes").addEventListener("click",e=>{const b=e.target.closest("[data-ps]");if(!b)return;pdSel.s=b.dataset.ps;$("#pdErr").textContent="";[...$("#pdSizes").children].forEach(x=>x.classList.toggle("on",x===b))});
+$("#pdCols").addEventListener("click",e=>{const b=e.target.closest("[data-pc]");if(!b)return;pdSel.c=b.dataset.pc;$("#pdErr").textContent="";[...$("#pdCols").children].forEach(x=>x.classList.toggle("on",x===b))});
+function pdTake(){const p=byId(pdId),n=needOpt(p);if((n.s&&!pdSel.s)||(n.c&&!pdSel.c)){$("#pdErr").textContent=`Please select ${n.s&&!pdSel.s?"a size":"a color"}.`;return false}
+ coOpt[pdId]={s:pdSel.s,c:pdSel.c};cart[pdId]=Math.max(cart[pdId]||0,1);save("ts_cart",cart);counts();return true}
+$("#pdBuy").onclick=()=>{if(pdTake())openCheckout()};
+$("#pdAdd").onclick=()=>{if(pdTake()){closeAll();toast("Added to cart")}};
 function openTrack(){closeAll();const my=load("ts_orders",[]);$("#trForm").oid.value=my[0]?my[0].id:"";
  $("#myOrders").innerHTML=my.length?my.map(o=>`<div class="mo"><span><b>${esc(o.id)}</b><br>${esc(o.date)}</span><span style="text-align:right">${money(+o.total||0)}<br><button class="rm" data-trk="${esc(o.id)}">Check status</button></span></div>`).join(""):'<p class="hint">No orders placed from this device yet.</p>';
  $("#mTrack").classList.add("open")}
@@ -450,7 +496,7 @@ $("#sIn").oninput=doSearch;
 $("#subForm").onsubmit=e=>{e.preventDefault();const v=e.target[0].value;const l=load("ts_subs",[]);if(!l.includes(v))l.push(v);save("ts_subs",l);e.target.reset();$("#subMsg").textContent="Thanks! Email saved on this device. Connect a mail service to send newsletters."};
 $("#cForm").onsubmit=e=>{e.preventDefault();const [n,em,s,m]=[...e.target.elements];const txt=`Hi TS Empire,\nName: ${n.value}\nEmail: ${em.value}\nSubject: ${s.value}\n${m.value}`;
  $("#cMsg").innerHTML=`Message ready. <a style="color:var(--gold);text-decoration:underline" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}">Open WhatsApp to send it</a>`};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.view)openProd(e.target.dataset.view)});
 function setFab(){$("#waFab").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi TS Empire, I need help.")}`}
 function setZones(){setFab();$("#coForm").zone.innerHTML=`<option value="${CONFIG.ship_in}">Inside Dhaka (${money(CONFIG.ship_in)})</option><option value="${CONFIG.ship_out}">Outside Dhaka (${money(CONFIG.ship_out)})</option>`}
 renderTabs();renderGrid();counts();setZones();

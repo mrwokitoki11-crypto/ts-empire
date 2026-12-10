@@ -14,7 +14,23 @@
    "p": 5900,
    "o": 8300,
    "nw": true,
-   "stock": true
+   "stock": true,
+   "imgs": [
+    "images/jacket.jpg"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    }
+   ]
   },
   {
    "id": "p2",
@@ -25,7 +41,27 @@
    "p": 2450,
    "o": 3300,
    "nw": true,
-   "stock": true
+   "stock": true,
+   "imgs": [
+    "images/polo.jpg"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colors": [
+    {
+     "n": "White",
+     "on": true
+    },
+    {
+     "n": "Black",
+     "on": true
+    }
+   ]
   },
   {
    "id": "p3",
@@ -36,7 +72,23 @@
    "p": 3450,
    "o": 5200,
    "nw": true,
-   "stock": true
+   "stock": true,
+   "imgs": [
+    "images/hoodie.jpg"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    }
+   ]
   },
   {
    "id": "p4",
@@ -47,7 +99,23 @@
    "p": 1450,
    "o": 2050,
    "nw": true,
-   "stock": true
+   "stock": true,
+   "imgs": [
+    "images/tee.jpg"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    }
+   ]
   },
   {
    "id": "p5",
@@ -58,7 +126,23 @@
    "p": 12500,
    "o": 15900,
    "nw": false,
-   "stock": true
+   "stock": true,
+   "imgs": [
+    "images/men.jpg"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    }
+   ]
   },
   {
    "id": "p6",
@@ -69,7 +153,23 @@
    "p": 7800,
    "o": 9900,
    "nw": true,
-   "stock": true
+   "stock": true,
+   "imgs": [
+    "images/women.jpg"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    }
+   ]
   },
   {
    "id": "p7",
@@ -80,7 +180,23 @@
    "p": 3950,
    "o": 4900,
    "nw": false,
-   "stock": true
+   "stock": true,
+   "imgs": [
+    "images/street.jpg"
+   ],
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    }
+   ]
   },
   {
    "id": "p8",
@@ -91,7 +207,21 @@
    "p": 6500,
    "o": 8200,
    "nw": false,
-   "stock": true
+   "stock": true,
+   "imgs": [
+    "images/acc.jpg"
+   ],
+   "sizes": [],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    },
+    {
+     "n": "Gold",
+     "on": true
+    }
+   ]
   },
   {
    "id": "p9",
@@ -102,7 +232,17 @@
    "p": 2200,
    "o": 0,
    "nw": false,
-   "stock": true
+   "stock": true,
+   "imgs": [
+    "images/gift.jpg"
+   ],
+   "sizes": [],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    }
+   ]
   }
  ]
 }
