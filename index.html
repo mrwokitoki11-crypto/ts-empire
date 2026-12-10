@@ -291,6 +291,7 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
 .osum{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}.osum .tot{font-size:18px;margin-top:4px}.osum .tot b{font-size:22px}
 .btn.place{width:100%;justify-content:center;margin-top:12px;min-height:50px;font-size:16px}
 .okc{width:64px;height:64px;border-radius:50%;background:var(--gold);color:#140f05;font:700 34px/64px Jost;margin:0 auto 10px}.oid{color:var(--mute)}.oid b{color:var(--gold);font-size:18px}
+.trres:empty{display:none}.trres{margin-top:12px;border:1px solid var(--gold);border-radius:8px;padding:12px;font-size:15px}.trres b{color:var(--gold)}.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;font-size:11px;text-align:center;color:var(--mute)}.steps4 span{border-top:3px solid var(--line);padding-top:4px}.steps4 span.on{border-color:var(--gold);color:var(--ink)}
 .mo{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;font-size:14px}.mo b{color:var(--gold)}
 .npic{position:absolute;right:8px;bottom:8px;background:#000b;color:var(--ink);font-size:11px;padding:2px 7px;border-radius:10px}.pc .im{position:relative}
 .pd .lbl{font-size:13px;color:var(--mute);margin:12px 0 6px}
@@ -355,15 +356,16 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
 </div></div>
 <div class="modal" id="mDone"><div class="box" style="text-align:center">
   <div class="okc">✓</div>
-  <h3>Order placed!</h3>
+  <h3 id="doneTitle">Order placed!</h3>
   <p class="oid">Order ID: <b id="doneId"></b></p>
   <div class="sum" id="doneSum" style="text-align:left"></div>
-  <p class="hint">Last step: send your order to us on WhatsApp. We confirm it there and share delivery updates.</p>
+  <p class="hint" id="doneHint"></p>
   <div class="cta" style="margin-top:12px"><a class="btn" id="waLink" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Send order on WhatsApp</a><button class="btn ghost" id="copyBtn">Copy order</button><button class="btn ghost" data-close>Close</button></div>
 </div></div>
 <div class="modal" id="mTrack"><div class="box">
   <div class="row"><h3>Track order</h3><button class="x" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
-  <form id="trForm" class="fgrid"><input name="oid" required placeholder="Order ID (e.g. TS123456)" aria-label="Order ID"><button class="btn" style="justify-content:center"><i class="fa-brands fa-whatsapp"></i> Ask status on WhatsApp</button></form>
+  <form id="trForm" class="fgrid"><input name="oid" required placeholder="Order ID (e.g. TS123456)" aria-label="Order ID"><input name="ph" required type="tel" inputmode="tel" placeholder="Phone number used for the order" aria-label="Phone number"><button class="btn" style="justify-content:center">Check status</button></form>
+  <div id="trRes" class="trres" role="status"></div>
   <h4>Your orders on this device</h4>
   <div id="myOrders"></div>
 </div></div>
@@ -388,7 +390,7 @@ footer{border-top:1px solid var(--line);background:#070605;padding:44px 0 20px}
 
 <script>
 {
-const CONFIG={whatsapp:"8801909418827",messenger:"61597486587980",currency:"৳",ship_in:70,ship_out:130};
+const CONFIG={api:"https://api.tsempirebd.com",whatsapp:"8801909418827",messenger:"61597486587980",currency:"৳",ship_in:70,ship_out:130};
 let P=[],loaded=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CATS=[["men","Men"],["women","Women"],["kid","Kid"],["newborn","Newborn"],["acc","Accessories"]];
@@ -469,16 +471,28 @@ $("#moreBtn").onclick=()=>{const m=$("#more");m.classList.toggle("open");$("#mor
 $("#coForm").zone.onchange=coSummary;
 $("#coForm").addEventListener("change",e=>{const t=e.target;if(t.dataset.opt){(coOpt[t.dataset.id]=coOpt[t.dataset.id]||{})[t.dataset.opt]=t.value}if(t.name==="pay")payHint()});
 const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
-$("#coForm").onsubmit=e=>{e.preventDefault();const f=e.target,err=$("#coErr");
+$("#coForm").onsubmit=async e=>{e.preventDefault();const f=e.target,err=$("#coErr");
  if(!coLines().length){err.textContent="Your cart is empty.";return}
  const miss=["name","phone","addr","city"].find(k=>!f[k].value.trim());if(miss){err.textContent="Please fill in your name, phone, address and city.";f[miss].focus();return}
  if(!/^(\+?88)?01[3-9]\d{8}$/.test(f.phone.value.replace(/[\s-]/g,""))){err.textContent="Please enter a valid Bangladeshi phone number.";f.phone.focus();return}
  const noOpt=coLines().find(({id,p})=>{const o=coOpt[id]||{},n=needOpt(p);return (n.s&&!pSizes(p).includes(o.s))||(n.c&&!pColors(p).includes(o.c))});if(noOpt){err.textContent=`Please select ${needOpt(noOpt.p).s?"size":""}${needOpt(noOpt.p).s&&needOpt(noOpt.p).c?" and ":""}${needOpt(noOpt.p).c?"color":""} for ${noOpt.p.n}.`;return}
- const {lines,ship}=coSummary(),total=subtotal()+ship,id="TS"+Date.now().toString().slice(-6);
- orderText=`New order ${id}\n\n${lines.join("\n")}\nDelivery: ${money(ship)}\nTotal: ${money(total)}\nPayment: ${f.pay.value}\n\nName: ${f.name.value.trim()}\nPhone: ${f.phone.value.trim()}${f.email.value.trim()?`\nEmail: ${f.email.value.trim()}`:""}\nAddress: ${f.addr.value.trim()}, ${f.city.value.trim()}${f.zip.value.trim()?" - "+f.zip.value.trim():""}`;
+ const {lines,ship}=coSummary(),btn=f.querySelector(".place");
+ const payload={name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),address:f.addr.value.trim(),city:f.city.value.trim(),zip:f.zip.value.trim(),
+  zone:f.zone.selectedIndex===1?"outside":"inside",payment:f.pay.value,items:coLines().map(({id,q})=>({id,qty:q,size:(coOpt[id]||{}).s||"",color:(coOpt[id]||{}).c||""}))};
+ btn.disabled=true;btn.textContent="Placing order…";err.textContent="";
+ let res=null,net=false;
+ try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+  const r=await fetch(CONFIG.api+"/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl.signal});clearTimeout(tm);
+  res=await r.json().catch(()=>({}));if(!r.ok){btn.disabled=false;btn.textContent="Place order";if(r.status>=500){net=true}else{err.textContent=res.error||"Could not place the order.";return}}}
+ catch(x){net=true}
+ btn.disabled=false;btn.textContent="Place order";
+ const id=net?"TS"+Date.now().toString().slice(-6):res.id,total=net?subtotal()+ship:res.total;
+ orderText=`${net?"New order":"My order"} ${id}\n\n${lines.join("\n")}\nDelivery: ${money(ship)}\nTotal: ${money(total)}\nPayment: ${f.pay.value}\n\nName: ${payload.name}\nPhone: ${payload.phone}${payload.email?`\nEmail: ${payload.email}`:""}\nAddress: ${payload.address}, ${payload.city}${payload.zip?" - "+payload.zip:""}`;
  $("#doneId").textContent=id;$("#doneSum").innerHTML=lines.map(l=>`<div>${esc(l)}</div>`).join("")+`<div class="row" style="margin-top:6px"><span>Total (${esc(f.pay.value)})</span><b>${money(total)}</b></div>`;
- $("#waLink").href=wa(orderText);
- const my=load("ts_orders",[]);my.unshift({id,total,date:new Date().toLocaleDateString("en-GB"),items:lines.length});save("ts_orders",my.slice(0,20));
+ $("#doneHint").textContent=net?"Our order system could not be reached. Please send your order to us on WhatsApp so we receive it.":"We received your order and will call you to confirm it. Save your order ID to track it.";
+ $("#doneTitle").textContent=net?"Almost done!":"Order placed!";
+ $("#waLink").href=wa(net?orderText:`Hi TS Empire, I just placed order ${id}.`);$("#waLink").lastChild.textContent=net?" Send order on WhatsApp":" Chat on WhatsApp";
+ const my=load("ts_orders",[]);my.unshift({id,total,phone:payload.phone,date:new Date().toLocaleDateString("en-GB"),online:!net});save("ts_orders",my.slice(0,20));
  cart={};coOpt={};save("ts_cart",cart);counts();f.reset();closeAll();$("#mDone").classList.add("open")};
 let pdId=null,pdSel={s:"",c:""};
 function openProd(id){const p=byId(id);if(!p)return;pdId=id;closeAll();const imgs=(p.imgs&&p.imgs.length?p.imgs:[p.img]);
@@ -504,11 +518,17 @@ function pdTake(){const p=byId(pdId),n=needOpt(p);if((n.s&&!pdSel.s)||(n.c&&!pdS
  coOpt[pdId]={s:pdSel.s,c:pdSel.c};cart[pdId]=Math.max(cart[pdId]||0,1);save("ts_cart",cart);counts();return true}
 $("#pdBuy").onclick=()=>{if(pdTake())openCheckout()};
 $("#pdAdd").onclick=()=>{if(pdTake()){closeAll();toast("Added to cart")}};
-function openTrack(){closeAll();const my=load("ts_orders",[]);$("#trForm").oid.value=my[0]?my[0].id:"";
- $("#myOrders").innerHTML=my.length?my.map(o=>`<div class="mo"><span><b>${esc(o.id)}</b><br>${esc(o.date)}</span><span style="text-align:right">${money(+o.total||0)}<br><button class="rm" data-trk="${esc(o.id)}">Check status</button></span></div>`).join(""):'<p class="hint">No orders placed from this device yet.</p>';
+function openTrack(){closeAll();const my=load("ts_orders",[]);$("#trForm").oid.value=my[0]?my[0].id:"";$("#trForm").ph.value=my[0]&&my[0].phone||"";$("#trRes").innerHTML="";
+ $("#myOrders").innerHTML=my.length?my.map(o=>`<div class="mo"><span><b>${esc(o.id)}</b><br>${esc(o.date)}</span><span style="text-align:right">${money(+o.total||0)}<br><button class="rm" data-trk="${esc(o.id)}" data-ph="${esc(o.phone||"")}">Check status</button></span></div>`).join(""):'<p class="hint">No orders placed from this device yet.</p>';
  $("#mTrack").classList.add("open")}
-$("#trForm").onsubmit=e=>{e.preventDefault();const v=e.target.oid.value.trim();if(v)window.open(wa(`Hi TS Empire, what is the status of my order ${v}?`),"_blank","noopener")};
-$("#myOrders").addEventListener("click",e=>{const b=e.target.closest("[data-trk]");if(b)window.open(wa(`Hi TS Empire, what is the status of my order ${b.dataset.trk}?`),"_blank","noopener")});
+async function track(id,ph){const out=$("#trRes");if(!id||!ph){out.textContent="Enter your order ID and phone number.";return}out.textContent="Checking…";
+ try{const r=await fetch(`${CONFIG.api}/api/track?id=${encodeURIComponent(id)}&phone=${encodeURIComponent(ph)}`),d=await r.json();
+  if(!r.ok){out.innerHTML=`${esc(d.error||"Order not found.")}<br><a class="rm" href="${wa("Hi TS Empire, what is the status of my order "+id+"?")}" target="_blank" rel="noopener">Ask on WhatsApp</a>`;return}
+  const flow=["pending","confirmed","shipped","delivered"],k=flow.indexOf(d.status);
+  out.innerHTML=`Order <b>${esc(d.id)}</b>: <b>${esc(d.label)}</b><br><span class="hint">Placed ${esc(d.created)} • ${money(+d.total||0)}</span>`+(d.status==="cancelled"?"":`<div class="steps4">${["Placed","Confirmed","Shipped","Delivered"].map((l,i)=>`<span class="${i<=k?"on":""}">${l}</span>`).join("")}</div>`)}
+ catch(x){out.innerHTML=`Could not check right now.<br><a class="rm" href="${wa("Hi TS Empire, what is the status of my order "+id+"?")}" target="_blank" rel="noopener">Ask on WhatsApp</a>`}}
+$("#trForm").onsubmit=e=>{e.preventDefault();track(e.target.oid.value.trim(),e.target.ph.value.trim())};
+$("#myOrders").addEventListener("click",e=>{const b=e.target.closest("[data-trk]");if(!b)return;$("#trForm").oid.value=b.dataset.trk;if(b.dataset.ph)$("#trForm").ph.value=b.dataset.ph;track(b.dataset.trk,$("#trForm").ph.value.trim())});
 $$("[data-track]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("#links").classList.remove("open");openTrack()}));
 $("#copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(orderText);toast("Order copied")}catch(err){toast("Copy not allowed here")}};
 $("#searchBtn").onclick=()=>{$("#mSearch").classList.add("open");$("#sIn").value="";doSearch();setTimeout(()=>$("#sIn").focus(),50)};
