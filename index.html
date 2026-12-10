@@ -170,6 +170,7 @@ header{position:sticky;top:0;z-index:40;background:#0a0908ee;backdrop-filter:blu
 .price b{color:var(--gold);font-size:18px;white-space:nowrap}.price s{color:var(--mute);font-size:13px;white-space:nowrap}
 .off{background:#d9b45a;color:#140f05;font:600 11px Jost;padding:1px 6px;border-radius:3px}
 .pc .btn{margin-top:auto;justify-content:center;background:transparent;color:var(--ink);min-height:42px;font-size:14px}.pc .btn:hover{background:var(--gold);color:#140f05}
+.pb{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px}.pb .btn{padding:0 8px}.pc .btn.buy{background:var(--gold);color:#140f05}.pc .btn.buy:hover{background:var(--gold2)}
 .pc.out .im img{opacity:.4;filter:grayscale(1)}.pc .btn:disabled{opacity:.5;cursor:not-allowed}.pc .btn:disabled:hover{background:transparent;color:var(--ink)}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
 .note{text-align:center;color:var(--mute);font-size:13px;margin-top:18px}
@@ -329,7 +330,7 @@ function card(p){const off=p.o>p.p?Math.round((1-p.p/p.o)*100):0,out=p.stock===f
  <div class="im" ${out?"":`data-add="${esc(p.id)}"`}><img class="${p.fit?"fit":""}" src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy"></div>
  <h3>${esc(p.n)}</h3>
  <div class="price"><b>${money(p.p)}</b>${off?`<s>${money(p.o)}</s><span class="off">-${off}%</span>`:""}</div>
- ${out?'<button class="btn" disabled>Stock out</button>':`<button class="btn" data-add="${esc(p.id)}"><svg class="ico"><use href="#i-cart"/></svg>Add to cart</button>`}</article>`}
+ ${out?'<button class="btn" disabled>Stock out</button>':`<div class="pb"><button class="btn buy" data-buy="${esc(p.id)}"><svg class="ico"><use href="#i-bag"/></svg>Buy now</button><button class="btn" data-add="${esc(p.id)}" aria-label="Add to cart"><svg class="ico"><use href="#i-cart"/></svg></button></div>`}</article>`}
 function renderGrid(){const list=P.filter(p=>filter==="all"||p.c===filter);$("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">${loaded?"No products here yet.":"Loading products…"}</p>`}
 function setFilter(f){filter=f;renderTabs();renderGrid()}
 
@@ -353,8 +354,9 @@ function coSummary(){const ship=+$("#coForm").zone.value;const lines=Object.entr
 let orderText="";
 
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-add],[data-wish],[data-tab],[data-f],[data-q],[data-rm],[data-mv],[data-close],#goCheckout,#goShop");if(!t)return;
- if(t.dataset.add){add(t.dataset.add)}
+ const t=e.target.closest("[data-buy],[data-add],[data-wish],[data-tab],[data-f],[data-q],[data-rm],[data-mv],[data-close],#goCheckout,#goShop");if(!t)return;
+ if(t.dataset.buy){const id=t.dataset.buy;cart[id]=Math.max(cart[id]||0,1);save("ts_cart",cart);counts();closeAll();coSummary();$("#mCheckout").classList.add("open")}
+ else if(t.dataset.add){add(t.dataset.add)}
  else if(t.dataset.wish){const id=t.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save("ts_wish",wish);counts();t.classList.toggle("on");toast(wish.includes(id)?"Saved to wishlist":"Removed from wishlist")}
  else if(t.dataset.tab){setFilter(t.dataset.tab)}
  else if(t.dataset.f){setFilter(t.dataset.f);$("#links").classList.remove("open");if(t.tagName==="BUTTON")$("#shop").scrollIntoView()}
