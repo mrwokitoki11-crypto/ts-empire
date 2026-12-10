@@ -19,15 +19,16 @@
     "images/jacket.jpg"
    ],
    "sizes": [
-    "S",
-    "M",
     "L",
-    "XL",
-    "XXL"
+    "XL"
    ],
    "colors": [
     {
      "n": "Black",
+     "on": true
+    },
+    {
+     "n": "Red",
      "on": true
     }
    ]
@@ -231,7 +232,7 @@
    "fit": false,
    "p": 2200,
    "o": 0,
-   "nw": false,
+   "nw": true,
    "stock": true,
    "imgs": [
     "images/gift.jpg"
