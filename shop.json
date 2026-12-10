@@ -34,6 +34,53 @@
    ]
   },
   {
+   "id": "p1796919799775",
+   "n": "Bike r15 m",
+   "c": "men",
+   "imgs": [
+    "images/p1796919799775-1796919875043-0.jpg",
+    "images/p1796919799775-1796919881587-1.jpg",
+    "images/p1796919799775-1796919888553-2.jpg",
+    "images/p1796919799775-1796919895152-3.jpg",
+    "images/p1796919799775-1796919901271-4.jpg"
+   ],
+   "fit": false,
+   "p": 1000,
+   "o": 1250,
+   "nw": true,
+   "stock": true,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    },
+    {
+     "n": "Navy",
+     "on": true
+    },
+    {
+     "n": "Reed",
+     "on": true
+    },
+    {
+     "n": "Blue",
+     "on": true
+    },
+    {
+     "n": "Carbon",
+     "on": true
+    }
+   ],
+   "img": "images/p1796919799775-1796919875043-0.jpg"
+  },
+  {
    "id": "p2",
    "n": "TS Classic Polo",
    "c": "men",
