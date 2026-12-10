@@ -4,7 +4,7 @@
 - POST /api/order   -> saves order in SQLite, sends it to the admin on Telegram
 - GET  /api/track   -> order status by order id + phone
 - GET  /health      -> ok
-Telegram (admin only): status buttons on every order, /orders, /order <ID>, /stats
+Telegram (admin only): menu buttons, 50 orders per page, status buttons on every order
 
 Only the Python standard library is used. Settings come from server/.env:
   BOT_TOKEN=123:abc
@@ -142,13 +142,25 @@ def get_order(oid):
     return dict(row) if row else None
 
 
+MENU = {"keyboard": [
+    [{"text": "📋 All orders"}, {"text": "🕒 Pending"}],
+    [{"text": "✅ Confirmed"}, {"text": "🚚 Shipped"}],
+    [{"text": "📦 Delivered"}, {"text": "❌ Cancelled"}],
+    [{"text": "📊 Stats"}, {"text": "🔍 Find order"}]],
+    "resize_keyboard": True, "is_persistent": True}
+MENU_FILTER = {"📋 All orders": "all", "🕒 Pending": "pending", "✅ Confirmed": "confirmed",
+               "🚚 Shipped": "shipped", "📦 Delivered": "delivered", "❌ Cancelled": "cancelled"}
+PER_PAGE = 50
+ICON = {"pending": "🕒", "confirmed": "✅", "shipped": "🚚", "delivered": "📦", "cancelled": "❌"}
+
+
 def bot_loop():
     offset = 0
     tg("setMyCommands", commands=[
-        {"command": "orders", "description": "Last 10 orders"},
+        {"command": "start", "description": "Show the menu buttons"},
+        {"command": "orders", "description": "All orders (50 per page)"},
         {"command": "pending", "description": "Orders not yet confirmed"},
-        {"command": "order", "description": "Show one order: /order TS123456"},
-        {"command": "stats", "description": "Today and total sales"}])
+        {"command": "stats", "description": "Sales summary"}])
     print("Telegram bot running")
     while True:
         r = tg("getUpdates", offset=offset, timeout=30, allowed_updates=["message", "callback_query"])
@@ -163,22 +175,81 @@ def bot_loop():
                 print("update error:", e)
 
 
+def order_list(flt, page):
+    with db() as con:
+        if flt == "all":
+            total = con.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+            rows = con.execute("SELECT id,status,total,name FROM orders ORDER BY created DESC, rowid DESC LIMIT ? OFFSET ?",
+                               (PER_PAGE, page * PER_PAGE)).fetchall()
+        else:
+            total = con.execute("SELECT COUNT(*) FROM orders WHERE status=?", (flt,)).fetchone()[0]
+            rows = con.execute("SELECT id,status,total,name FROM orders WHERE status=? ORDER BY created DESC, rowid DESC LIMIT ? OFFSET ?",
+                               (flt, PER_PAGE, page * PER_PAGE)).fetchall()
+    pages = max(1, (total + PER_PAGE - 1) // PER_PAGE)
+    title = "📋 All orders" if flt == "all" else STATUSES.get(flt, flt) + " orders"
+    if not rows:
+        return f"{title}\n\nNo orders here yet.", None
+    text = f"<b>{title}</b>  ({total} total, page {page + 1}/{pages})\nTap an order to open it 👇"
+    kb = [[{"text": f"{ICON.get(r['status'], '•')} {r['id']} · {money(r['total'])} · {r['name'][:18]}",
+            "callback_data": f"o:{r['id']}"}] for r in rows]
+    nav = []
+    if page > 0:
+        nav.append({"text": "◀ Previous 50", "callback_data": f"l:{flt}:{page - 1}"})
+    if page + 1 < pages:
+        nav.append({"text": "Next 50 ▶", "callback_data": f"l:{flt}:{page + 1}"})
+    if nav:
+        kb.append(nav)
+    return text, {"inline_keyboard": kb}
+
+
+def stats_text():
+    today = datetime.now(BD).strftime("%Y-%m-%d")
+    with db() as con:
+        t = con.execute("SELECT COUNT(*), COALESCE(SUM(total),0) FROM orders WHERE created LIKE ? AND status!='cancelled'", (today + "%",)).fetchone()
+        a = con.execute("SELECT COUNT(*), COALESCE(SUM(total),0) FROM orders WHERE status!='cancelled'").fetchone()
+        by = dict(con.execute("SELECT status, COUNT(*) FROM orders GROUP BY status").fetchall())
+        d = con.execute("SELECT COALESCE(SUM(total),0) FROM orders WHERE status='delivered'").fetchone()[0]
+    return (f"📊 <b>Today</b>: {t[0]} orders, {money(t[1])}\n"
+            f"<b>All time</b>: {a[0]} orders, {money(a[1])}\n"
+            f"<b>Delivered money</b>: {money(d)}\n\n"
+            + "\n".join(f"{STATUSES[k]}: {by.get(k, 0)}" for k in STATUSES))
+
+
+def send_order(chat, oid):
+    o = get_order(oid)
+    if not o:
+        tg("sendMessage", chat_id=chat, text=f"Order {html.escape(oid)} not found.", parse_mode="HTML")
+        return
+    tg("sendMessage", chat_id=chat, text=order_text(o), parse_mode="HTML",
+       disable_web_page_preview=True, reply_markup=keyboard(o["id"]))
+
+
 def handle_update(u):
     if "callback_query" in u:
         q = u["callback_query"]
-        uid = q["from"]["id"]
-        if uid not in ADMIN_IDS:
+        if q["from"]["id"] not in ADMIN_IDS:
             tg("answerCallbackQuery", callback_query_id=q["id"], text="Not allowed")
             return
-        parts = (q.get("data") or "").split(":")
+        data = q.get("data") or ""
+        chat, mid = q["message"]["chat"]["id"], q["message"]["message_id"]
+        parts = data.split(":")
         if len(parts) == 3 and parts[0] == "st" and parts[2] in STATUSES:
             with _db_lock, db() as con:
                 con.execute("UPDATE orders SET status=? WHERE id=?", (parts[2], parts[1]))
             o = get_order(parts[1])
             if o:
-                tg("editMessageText", chat_id=q["message"]["chat"]["id"], message_id=q["message"]["message_id"],
-                   text=order_text(o), parse_mode="HTML", disable_web_page_preview=True, reply_markup=keyboard(o["id"]))
+                tg("editMessageText", chat_id=chat, message_id=mid, text=order_text(o), parse_mode="HTML",
+                   disable_web_page_preview=True, reply_markup=keyboard(o["id"]))
             tg("answerCallbackQuery", callback_query_id=q["id"], text=f"{parts[1]}: {STATUSES[parts[2]]}")
+        elif len(parts) == 2 and parts[0] == "o":
+            tg("answerCallbackQuery", callback_query_id=q["id"])
+            send_order(chat, parts[1])
+        elif len(parts) == 3 and parts[0] == "l" and parts[2].isdigit():
+            text, kb = order_list(parts[1], int(parts[2]))
+            tg("editMessageText", chat_id=chat, message_id=mid, text=text, parse_mode="HTML", reply_markup=kb)
+            tg("answerCallbackQuery", callback_query_id=q["id"])
+        else:
+            tg("answerCallbackQuery", callback_query_id=q["id"])
         return
     m = u.get("message") or {}
     chat = m.get("chat", {}).get("id")
@@ -189,39 +260,24 @@ def handle_update(u):
         tg("sendMessage", chat_id=chat, text="👑 TS Empire\nShop online: https://tsempirebd.com")
         return
     cmd = text.split()[0].split("@")[0].lower()
-    if cmd == "/start":
-        tg("sendMessage", chat_id=chat, parse_mode="HTML", text=(
-            "👑 <b>TS Empire order bot</b>\nNew website orders come here automatically.\n\n"
-            "/orders - last 10 orders\n/pending - not yet confirmed\n/order TS123456 - one order\n/stats - sales"))
-    elif cmd in ("/orders", "/pending"):
-        with db() as con:
-            if cmd == "/pending":
-                rows = con.execute("SELECT * FROM orders WHERE status='pending' ORDER BY created DESC LIMIT 20").fetchall()
-            else:
-                rows = con.execute("SELECT * FROM orders ORDER BY created DESC LIMIT 10").fetchall()
-        if not rows:
-            tg("sendMessage", chat_id=chat, text="No orders yet.")
-            return
-        lines = [f"<code>{r['id']}</code>  {STATUSES.get(r['status'], r['status'])}  {money(r['total'])}  {html.escape(r['name'])}" for r in rows]
-        tg("sendMessage", chat_id=chat, parse_mode="HTML", text="\n".join(lines) + "\n\nOpen one: /order ID")
-    elif cmd == "/order":
-        parts = text.split()
-        o = get_order(parts[1]) if len(parts) > 1 else None
-        if not o:
-            tg("sendMessage", chat_id=chat, text="Order not found. Use: /order TS123456")
-            return
-        tg("sendMessage", chat_id=chat, text=order_text(o), parse_mode="HTML",
-           disable_web_page_preview=True, reply_markup=keyboard(o["id"]))
-    elif cmd == "/stats":
-        today = datetime.now(BD).strftime("%Y-%m-%d")
-        with db() as con:
-            t = con.execute("SELECT COUNT(*), COALESCE(SUM(total),0) FROM orders WHERE created LIKE ? AND status!='cancelled'", (today + "%",)).fetchone()
-            a = con.execute("SELECT COUNT(*), COALESCE(SUM(total),0) FROM orders WHERE status!='cancelled'").fetchone()
-            d = con.execute("SELECT COUNT(*), COALESCE(SUM(total),0) FROM orders WHERE status='delivered'").fetchone()
-        tg("sendMessage", chat_id=chat, parse_mode="HTML", text=(
-            f"📊 <b>Today</b>: {t[0]} orders, {money(t[1])}\n"
-            f"<b>All time</b>: {a[0]} orders, {money(a[1])}\n"
-            f"<b>Delivered</b>: {d[0]} orders, {money(d[1])}"))
+    found = re.search(r"\bTS\d{6}\b", text.upper())
+    if cmd in ("/start", "/menu"):
+        tg("sendMessage", chat_id=chat, parse_mode="HTML", reply_markup=MENU, text=(
+            "👑 <b>TS Empire order bot</b>\nNew website orders come here automatically.\n"
+            "Use the buttons below 👇"))
+    elif text in MENU_FILTER or cmd in ("/orders", "/pending"):
+        flt = MENU_FILTER.get(text) or ("pending" if cmd == "/pending" else "all")
+        t, kb = order_list(flt, 0)
+        tg("sendMessage", chat_id=chat, text=t, parse_mode="HTML", reply_markup=kb or MENU)
+    elif text == "📊 Stats" or cmd == "/stats":
+        tg("sendMessage", chat_id=chat, text=stats_text(), parse_mode="HTML", reply_markup=MENU)
+    elif text == "🔍 Find order":
+        tg("sendMessage", chat_id=chat, text="Send the order ID, e.g. <code>TS123456</code>", parse_mode="HTML",
+           reply_markup={"force_reply": True, "input_field_placeholder": "TS123456"})
+    elif found:
+        send_order(chat, found.group(0))
+    else:
+        tg("sendMessage", chat_id=chat, text="Use the buttons below 👇 or send an order ID like TS123456.", reply_markup=MENU)
 
 
 # ---------------------------------------------------------------- http api
