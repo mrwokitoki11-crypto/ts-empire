@@ -6,46 +6,6 @@
  },
  "products": [
   {
-   "id": "p1796919907928",
-   "n": "T-Shat Permium Education",
-   "c": "men",
-   "imgs": [
-    "images/p1796919907928-1796920277353-0.jpg",
-    "images/p1796919907928-1796920284419-1.jpg",
-    "images/p1796919907928-1796920291537-2.jpg"
-   ],
-   "fit": false,
-   "p": 990,
-   "o": 1250,
-   "nw": true,
-   "stock": true,
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL"
-   ],
-   "colors": [
-    {
-     "n": "Black",
-     "on": true
-    },
-    {
-     "n": "Red",
-     "on": true
-    },
-    {
-     "n": "Blue",
-     "on": true
-    },
-    {
-     "n": "White",
-     "on": true
-    }
-   ],
-   "img": "images/p1796919907928-1796920277353-0.jpg"
-  },
-  {
    "id": "p1",
    "n": "TS Premium Jacket",
    "c": "men",
