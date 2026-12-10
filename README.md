@@ -2,6 +2,7 @@
 
 Luxury fashion shop website (black and gold).
 
-Live: https://mrwokitoki11-crypto.github.io/ts-empire/
+- Live: https://mrwokitoki11-crypto.github.io/ts-empire/
+- Admin: https://mrwokitoki11-crypto.github.io/ts-empire/admin/
 
-Edit the WhatsApp number in the CONFIG near the end of index.html.
+Products and settings live in `shop.json`. The admin panel edits it on both `main` and `gh-pages`.

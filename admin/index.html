@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TS Empire Admin</title>
+<link rel="icon" href="../images/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0908;--bg2:#13110e;--card:#171410;--ink:#f3ece0;--mute:#b3a891;--gold:#d9b45a;--line:#3a3022;--red:#e5484d;--green:#46a758}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif}
+h1,h2{font-family:Cinzel,serif;color:var(--gold);margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;z-index:5;background:#0a0908f2;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header img{width:40px;height:40px;border-radius:4px}header h1{font-size:20px;margin-right:auto}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:#140f05;font:600 15px Jost,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.red{border-color:var(--red);background:transparent;color:var(--red)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.box h2{font-size:18px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:#0f0d0b;border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.status{font-size:14px;color:var(--mute);width:100%;min-height:1.4em}.status.ok{color:var(--green)}.status.err{color:var(--red)}
+.steps{color:var(--mute);font-size:14px;padding-left:20px}.steps b{color:var(--ink)}
+.p{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.p.dirty{border-color:var(--gold)}
+.pic{display:grid;gap:6px;align-content:start}
+.pic img{width:110px;height:110px;object-fit:cover;border-radius:6px;background:#0f0d0b}
+.pic label{margin:0;text-align:center;border:1px dashed var(--gold);color:var(--gold);border-radius:6px;padding:8px 4px;cursor:pointer;font-size:13px}
+.pic input{display:none}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.f .full{grid-column:1/-1}
+.chk{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.chk label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:15px;margin:0;min-height:44px}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{min-height:40px;padding:0 12px;font-size:14px}
+.bar{position:sticky;bottom:0;background:#0a0908f2;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hide{display:none!important}
+.empty{color:var(--mute);text-align:center;padding:30px}
+@media(max-width:560px){.p{grid-template-columns:1fr}.pic{grid-template-columns:110px 1fr;align-items:center}.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="../images/logo.jpg" alt=""><h1>TS Empire Admin</h1>
+  <a class="btn ghost" href="../" target="_blank" rel="noopener">View site</a>
+  <button class="btn ghost hide" id="logout">Logout</button>
+</div></header>
+
+<main class="wrap">
+  <!-- Login -->
+  <section class="box" id="login">
+    <h2>Connect GitHub</h2>
+    <p style="color:var(--mute);margin-top:0">One-time setup. Your token stays only in this phone's browser.</p>
+    <label for="tok">GitHub token</label>
+    <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+    <p class="status" id="lStatus"></p>
+    <button class="btn" id="connect" style="width:100%">Connect</button>
+    <ol class="steps">
+      <li>Open <b>github.com/settings/personal-access-tokens/new</b></li>
+      <li>Token name: <b>ts-empire-admin</b>, Expiration: <b>No expiration</b> (or 1 year)</li>
+      <li>Repository access: <b>Only select repositories</b> → <b>ts-empire</b></li>
+      <li>Permissions → Repository → <b>Contents: Read and write</b></li>
+      <li><b>Generate token</b>, copy it, paste above</li>
+    </ol>
+  </section>
+
+  <!-- Panel -->
+  <div id="panel" class="hide">
+    <section class="box">
+      <h2>Shop settings</h2>
+      <div class="g3">
+        <div><label for="sWa">WhatsApp (with 880)</label><input id="sWa" inputmode="numeric"></div>
+        <div><label for="sIn">Inside Dhaka charge (৳)</label><input id="sIn" type="number" min="0" inputmode="numeric"></div>
+        <div><label for="sOut">Outside Dhaka charge (৳)</label><input id="sOut" type="number" min="0" inputmode="numeric"></div>
+      </div>
+    </section>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="font-size:20px">Products <span id="pc" style="color:var(--mute);font:500 15px Jost"></span></h2>
+      <button class="btn" id="addTop">+ Add product</button>
+    </div>
+    <div id="list" style="margin-top:14px"></div>
+  </div>
+</main>
+
+<div class="bar hide" id="bar">
+  <p class="status" id="status" style="text-align:center"></p>
+  <button class="btn ghost" id="reload">Reload</button>
+  <button class="btn" id="save">Save &amp; publish</button>
+</div>
+
+<script>
+{
+const OWNER="mrwokitoki11-crypto",REPO="ts-empire",BRANCHES=["main","gh-pages"],FILE="shop.json";
+const CATS=[["men","Men"],["women","Women"],["street","Streetwear"],["acc","Accessories"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let token=store.get("ts_admin_token")||"",data={settings:{},products:[]},dirty=false;
+
+function setStatus(el,msg,cls){el.textContent=msg;el.className="status"+(cls?" "+cls:"")}
+async function gh(method,path,body){
+  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/${path}`,{method,cache:"no-store",
+    headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},
+    body:body?JSON.stringify(body):undefined});
+  if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}
+    if(r.status===401)throw new Error("Token wrong or expired.");
+    if(r.status===403||r.status===404&&method!=="GET")throw new Error("Token has no write access to ts-empire. Check Contents: Read and write.");
+    const e=new Error(m||("GitHub error "+r.status));e.status=r.status;throw e}
+  return r.json();
+}
+const toB64=str=>{const b=new TextEncoder().encode(str);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
+const fromB64=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+
+async function load(){
+  setStatus($("#status"),"Loading…");
+  const f=await gh("GET",`contents/${FILE}?ref=main&t=${Date.now()}`);
+  data=JSON.parse(fromB64(f.content));data.settings=data.settings||{};data.products=data.products||[];
+  dirty=false;render();setStatus($("#status"),"Loaded. Edit and tap Save & publish.");
+}
+function render(){
+  const s=data.settings;$("#sWa").value=s.whatsapp||"";$("#sIn").value=s.ship_in??70;$("#sOut").value=s.ship_out??130;
+  $("#pc").textContent=`(${data.products.length})`;
+  $("#list").innerHTML=data.products.length?data.products.map((p,i)=>`
+  <article class="p${p._pic?" dirty":""}" data-i="${i}">
+    <div class="pic"><img src="${esc(p._pic||("../"+p.img))}" alt="">
+      <label>Change photo<input type="file" accept="image/*" data-pic="${i}"></label></div>
+    <div class="f">
+      <div class="full"><label>Product name</label><input data-k="n" data-i="${i}" value="${esc(p.n)}"></div>
+      <div><label>Price (৳)</label><input type="number" min="0" inputmode="numeric" data-k="p" data-i="${i}" value="${esc(p.p)}"></div>
+      <div><label>Old price (৳, 0 = no discount)</label><input type="number" min="0" inputmode="numeric" data-k="o" data-i="${i}" value="${esc(p.o||0)}"></div>
+      <div class="full"><label>Category</label><select data-k="c" data-i="${i}">${CATS.map(([k,l])=>`<option value="${k}"${p.c===k?" selected":""}>${l}</option>`).join("")}</select></div>
+      <div class="full chk">
+        <label><input type="checkbox" data-k="nw" data-i="${i}"${p.nw?" checked":""}>New badge</label>
+        <label><input type="checkbox" data-k="stock" data-i="${i}"${p.stock!==false?" checked":""}>In stock</label>
+      </div>
+      <div class="full acts">
+        <button class="btn ghost" data-mv="${i}" data-d="-1" aria-label="Move up"${i===0?" disabled":""}>↑ Up</button>
+        <button class="btn ghost" data-mv="${i}" data-d="1" aria-label="Move down"${i===data.products.length-1?" disabled":""}>↓ Down</button>
+        <button class="btn red" data-del="${i}">Delete</button>
+      </div>
+    </div>
+  </article>`).join(""):'<p class="empty">No products. Tap + Add product.</p>';
+}
+function markDirty(){dirty=true;setStatus($("#status"),"Unsaved changes");}
+
+$("#list").addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(!k)return;const p=data.products[+t.dataset.i];
+  if(t.type==="checkbox")p[k]=t.checked;else if(k==="p"||k==="o")p[k]=Math.max(0,Math.round(+t.value||0));else p[k]=t.value;markDirty()});
+$("#list").addEventListener("change",async e=>{const t=e.target;if(t.dataset.k==="c"){data.products[+t.dataset.i].c=t.value;markDirty()}
+  if(t.dataset.pic===undefined||!t.files[0])return;const i=+t.dataset.pic;
+  try{data.products[i]._pic=await resize(t.files[0]);data.products[i].fit=false;markDirty();render()}catch(err){setStatus($("#status"),"Could not read that photo.","err")}});
+$("#list").addEventListener("click",e=>{const t=e.target.closest("[data-mv],[data-del]");if(!t)return;
+  if(t.dataset.mv){const i=+t.dataset.mv,j=i+ +t.dataset.d;const a=data.products;[a[i],a[j]]=[a[j],a[i]];markDirty();render()}
+  else{const i=+t.dataset.del;const ok=t.dataset.sure;if(!ok){t.dataset.sure=1;t.textContent="Tap again to delete";setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent="Delete"}},3000);return}
+    data.products.splice(i,1);markDirty();render()}});
+["sWa","sIn","sOut"].forEach(id=>$("#"+id).addEventListener("input",markDirty));
+$("#addTop").onclick=()=>{data.products.unshift({id:"p"+Date.now(),n:"New product",c:"men",img:"images/logo.jpg",fit:true,p:0,o:0,nw:true,stock:true});markDirty();render();window.scrollTo({top:$("#list").offsetTop-80,behavior:"smooth"})};
+
+function resize(file){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const M=900,s=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");
+    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",.85))};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
+
+async function putFile(path,b64,msg){for(const br of BRANCHES){let sha;
+  try{sha=(await gh("GET",`contents/${path}?ref=${br}&t=${Date.now()}`)).sha}catch(e){if(e.status!==404)throw e}
+  await gh("PUT",`contents/${path}`,{message:msg,content:b64,branch:br,...(sha?{sha}:{})})}}
+
+$("#save").onclick=async()=>{
+  const bad=data.products.find(p=>!p.n.trim()||!(p.p>0));
+  if(bad){setStatus($("#status"),`"${bad.n||"A product"}" needs a name and a price above 0.`,"err");return}
+  $("#save").disabled=true;
+  try{
+    const pics=data.products.filter(p=>p._pic);let n=0;
+    for(const p of pics){n++;setStatus($("#status"),`Uploading photo ${n}/${pics.length}…`);
+      const path=`images/${p.id}-${Date.now()}.jpg`;await putFile(path,p._pic.split(",")[1],"Admin: upload photo");p.img=path;delete p._pic}
+    data.settings={whatsapp:$("#sWa").value.replace(/\D/g,""),ship_in:Math.max(0,+$("#sIn").value||0),ship_out:Math.max(0,+$("#sOut").value||0)};
+    setStatus($("#status"),"Saving products…");
+    const clean={settings:data.settings,products:data.products.map(({_pic,...p})=>({...p,n:p.n.trim()}))};
+    await putFile(FILE,toB64(JSON.stringify(clean,null,1)),"Admin: update products");
+    dirty=false;render();setStatus($("#status"),"Saved! Live site updates in about 1 minute.","ok");
+  }catch(e){setStatus($("#status"),"Save failed: "+e.message,"err")}
+  $("#save").disabled=false;
+};
+$("#reload").onclick=()=>{if(dirty&&$("#reload").dataset.sure!=="1"){$("#reload").dataset.sure="1";setStatus($("#status"),"Unsaved changes will be lost. Tap Reload again.","err");return}
+  delete $("#reload").dataset.sure;load().catch(e=>setStatus($("#status"),e.message,"err"))};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+
+async function enter(){
+  $("#connect").disabled=true;setStatus($("#lStatus"),"Checking…");
+  try{await load();store.set("ts_admin_token",token);
+    $("#login").classList.add("hide");$("#panel").classList.remove("hide");$("#bar").classList.remove("hide");$("#logout").classList.remove("hide")}
+  catch(e){setStatus($("#lStatus"),e.message,"err");$("#login").classList.remove("hide")}
+  $("#connect").disabled=false;
+}
+$("#connect").onclick=()=>{token=$("#tok").value.trim();if(!token){setStatus($("#lStatus"),"Paste your token first.","err");return}enter()};
+$("#logout").onclick=()=>{store.del("ts_admin_token");location.reload()};
+if(token)enter();
+}
+</script>
+</body>
+</html>

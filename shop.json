@@ -1,0 +1,108 @@
+{
+ "settings": {
+  "whatsapp": "8801909418827",
+  "ship_in": 70,
+  "ship_out": 130
+ },
+ "products": [
+  {
+   "id": "p1",
+   "n": "TS Premium Jacket",
+   "c": "men",
+   "img": "images/jacket.jpg",
+   "fit": true,
+   "p": 5900,
+   "o": 8300,
+   "nw": true,
+   "stock": true
+  },
+  {
+   "id": "p2",
+   "n": "TS Classic Polo",
+   "c": "men",
+   "img": "images/polo.jpg",
+   "fit": true,
+   "p": 2450,
+   "o": 3300,
+   "nw": true,
+   "stock": true
+  },
+  {
+   "id": "p3",
+   "n": "TS Signature Hoodie",
+   "c": "street",
+   "img": "images/hoodie.jpg",
+   "fit": true,
+   "p": 3450,
+   "o": 5200,
+   "nw": true,
+   "stock": true
+  },
+  {
+   "id": "p4",
+   "n": "TS Essential Tee",
+   "c": "street",
+   "img": "images/tee.jpg",
+   "fit": true,
+   "p": 1450,
+   "o": 2050,
+   "nw": true,
+   "stock": true
+  },
+  {
+   "id": "p5",
+   "n": "Midnight Tailored Blazer",
+   "c": "men",
+   "img": "images/men.jpg",
+   "fit": false,
+   "p": 12500,
+   "o": 15900,
+   "nw": false,
+   "stock": true
+  },
+  {
+   "id": "p6",
+   "n": "Gold Embroidered Set",
+   "c": "women",
+   "img": "images/women.jpg",
+   "fit": false,
+   "p": 7800,
+   "o": 9900,
+   "nw": true,
+   "stock": true
+  },
+  {
+   "id": "p7",
+   "n": "Crown Logo Hoodie",
+   "c": "street",
+   "img": "images/street.jpg",
+   "fit": false,
+   "p": 3950,
+   "o": 4900,
+   "nw": false,
+   "stock": true
+  },
+  {
+   "id": "p8",
+   "n": "Cap, Watch & Shades Set",
+   "c": "acc",
+   "img": "images/acc.jpg",
+   "fit": false,
+   "p": 6500,
+   "o": 8200,
+   "nw": false,
+   "stock": true
+  },
+  {
+   "id": "p9",
+   "n": "TS Gift Box",
+   "c": "acc",
+   "img": "images/gift.jpg",
+   "fit": false,
+   "p": 2200,
+   "o": 0,
+   "nw": false,
+   "stock": true
+  }
+ ]
+}
