@@ -12,34 +12,6 @@
  },
  "products": [
   {
-   "id": "p1796975757738",
-   "n": "New product t",
-   "c": "men",
-   "imgs": [
-    "images/p1796975757738-1796975796302-0.jpg",
-    "images/p1796975757738-1796975801823-1.jpg",
-    "images/p1796975757738-1796975806791-2.jpg",
-    "images/p1796975757738-1796975811379-3.jpg"
-   ],
-   "fit": false,
-   "p": 1250,
-   "o": 2049,
-   "nw": true,
-   "stock": true,
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "colors": [
-    {
-     "n": "Black",
-     "on": true
-    }
-   ],
-   "img": "images/p1796975757738-1796975796302-0.jpg"
-  },
-  {
    "id": "p1",
    "n": "TS Premium Jacket",
    "c": "men",
