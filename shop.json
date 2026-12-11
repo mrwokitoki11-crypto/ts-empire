@@ -2,9 +2,43 @@
  "settings": {
   "whatsapp": "8801909418827",
   "ship_in": 70,
-  "ship_out": 130
+  "ship_out": 130,
+  "messenger": "61597486587980",
+  "announce": [
+   "Step into the festive season with TS Empire",
+   "Cash on delivery all over Bangladesh",
+   "Order on WhatsApp: +880 1909 418 827"
+  ]
  },
  "products": [
+  {
+   "id": "p1796975757738",
+   "n": "New product t",
+   "c": "men",
+   "imgs": [
+    "images/p1796975757738-1796975796302-0.jpg",
+    "images/p1796975757738-1796975801823-1.jpg",
+    "images/p1796975757738-1796975806791-2.jpg",
+    "images/p1796975757738-1796975811379-3.jpg"
+   ],
+   "fit": false,
+   "p": 1250,
+   "o": 2049,
+   "nw": true,
+   "stock": true,
+   "sizes": [
+    "S",
+    "M",
+    "L"
+   ],
+   "colors": [
+    {
+     "n": "Black",
+     "on": true
+    }
+   ],
+   "img": "images/p1796975757738-1796975796302-0.jpg"
+  },
   {
    "id": "p1",
    "n": "TS Premium Jacket",
